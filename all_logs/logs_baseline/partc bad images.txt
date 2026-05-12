@@ -1,0 +1,9 @@
+This is the real root cause. Each spatial position uses only 19–50 unique codebook tokens out of 256, and the top token alone covers 10–33% of all images across all 6 classes. The VQ-VAE codebook is not class-discriminative — the same dominant tokens appear for spiral, circle, cross etc. at each position.
+
+So the LM has actually learned correctly (loss 0.93 is the right optimum given this distribution) — it's predicting the mode token per position, which is the statistically correct thing to do when classes share the same codebook indices. No amount of additional training or CFG will fix this because the signal simply isn't in the data.
+
+The root cause is the VQ-VAE: it was trained to minimize reconstruction loss across all 6 classes jointly, so it found shared codebook regions that work for everything. It was never asked to be class-discriminative.
+
+The only real fix is a class-conditional VQ-VAE — train it with class labels so each class gets its own region of the codebook. That would require changes to the VQ-VAE training, which touches the original assignment code. For the writeup, this is the correct explanation: Part C's inference improvements (CFG, top-k/p, best-of-N) work as designed, but are bounded by the VQ-VAE's codebook structure, not by the LM.
+
+No — the assignment explicitly says "Comment on fidelity" (B-C5.2) and "Identify one spatial coherence issue from 1D raster prediction on a 2D grid" (B-C5.3), meaning bad images are the expected outcome and your job is to explain why, which you already know exactly: the LM predicts tokens autoregressively in 1D raster order with no 2D spatial awareness, and the codebook has no class-discriminative structure.

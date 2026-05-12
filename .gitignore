@@ -1,0 +1,29 @@
+# Claude Code local settings
+.claude/
+
+# Large model files and datasets
+checkpoints/
+cache/
+cache_b/
+weights/
+weights_d/
+weights_e/
+weights_f/
+data/
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.env
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# OS
+.DS_Store
+Thumbs.db

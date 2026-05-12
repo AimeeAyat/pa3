@@ -1,0 +1,658 @@
+(base) PS G:\Rabia-Salman\DVLM_PA3> python run_part_b.py --stage ablation_lm
+Device: cuda
+VQVAE OK | params=187,299 (expected ≈187K)
+  loss_vq=1.8334 | loss_recon=1.2229 | loss_cb=0.4884 | loss_commit=0.4884
+
+Generating synthetic dataset...
+Grid saved → plots/synthetic_grid.png
+Dataset: 4800 train, 1200 val
+
+=== Ablation: No replay (λ=0.0, γ=0.0) ===
+`torch_dtype` is deprecated! Use `dtype` instead!
+SmolLM2 loaded | d=960 | vocab=49152
+VQ-VAE loaded from weights/vqvae_best.pt
+[BASELINE] PPL0 (pre-expansion, 49152 tokens) = 8.674  ← expected ≈ 8
+Vocabulary expanded: 49152 → 49410 tokens
+  <image>=49152, </image>=49153, vis=[49154, 49410)
+Overlay embedding hook attached to embed_tokens and lm_head
+
+--- Projector Warm-Up ---
+  Warmup epoch 1/5 | loss=9.5898
+  Warmup epoch 2/5 | loss=8.7850
+  Warmup epoch 3/5 | loss=8.0626
+  Warmup epoch 4/5 | loss=7.4128
+  Warmup epoch 5/5 | loss=6.8298
+
+--- Embedding Transplant ---
+Norm ratio after transplant: 7.2829 (target: [0.3, 3.0])
+  → WARNING: norm ratio 7.2829 out of range [0.3, 3.0]
+  → Rescaled visual rows by 0.1373
+Norm ratio (visual/text): 1.0000 [OK]
+trainable params: 3,276,800 || all params: 365,345,600 || trainable%: 0.8969
+Trainable params: 0.8969% (should be <1%)
+[BASELINE] PPL0 = 13.345 (after vocab expansion to 49410 tokens, expected ≈ 11)
+
+=== Part B Mixed Training (λ=0.0, γ_img=0.0) ===
+Steps/epoch=1200 | Total steps=1200
+`use_cache=True` is incompatible with gradient checkpointing. Setting `use_cache=False`.
+  [B] step 25/1200 | VQA=9.608 | IMG=12.840 | LM=2.262
+  [B] step 50/1200 | VQA=10.114 | IMG=12.893 | LM=2.415
+  [B] step 75/1200 | VQA=10.490 | IMG=12.679 | LM=2.569
+  [B] step 100/1200 | VQA=9.293 | IMG=12.535 | LM=2.375
+  [B] step 125/1200 | VQA=6.618 | IMG=12.534 | LM=2.887
+  [B] step 150/1200 | VQA=5.679 | IMG=12.507 | LM=2.366
+  [B] step 175/1200 | VQA=3.475 | IMG=12.391 | LM=2.432
+  [B] step 200/1200 | VQA=2.299 | IMG=12.132 | LM=2.409
+  [B] step 225/1200 | VQA=0.843 | IMG=13.251 | LM=2.383
+  [B] step 250/1200 | VQA=0.486 | IMG=14.274 | LM=2.841
+  [B] step 275/1200 | VQA=0.233 | IMG=15.391 | LM=2.379
+  [B] step 300/1200 | VQA=0.417 | IMG=16.363 | LM=2.577
+  [Eval] step=300 | PPL=11.526 | R=0.8637 [OK]
+  [B] step 325/1200 | VQA=0.187 | IMG=16.169 | LM=2.218
+  [B] step 350/1200 | VQA=0.141 | IMG=15.931 | LM=2.513
+  [B] step 375/1200 | VQA=0.005 | IMG=17.001 | LM=2.267
+  [B] step 400/1200 | VQA=0.059 | IMG=16.831 | LM=2.343
+  [B] step 425/1200 | VQA=0.132 | IMG=16.375 | LM=2.105
+  [B] step 450/1200 | VQA=0.024 | IMG=16.693 | LM=2.585
+  [B] step 475/1200 | VQA=0.007 | IMG=17.894 | LM=2.616
+  [B] step 500/1200 | VQA=0.018 | IMG=17.070 | LM=2.518
+  [B] step 525/1200 | VQA=0.218 | IMG=16.526 | LM=2.218
+  [B] step 550/1200 | VQA=0.014 | IMG=16.409 | LM=2.606
+  [B] step 575/1200 | VQA=0.009 | IMG=18.271 | LM=2.549
+  [B] step 600/1200 | VQA=0.032 | IMG=18.235 | LM=2.762
+  [Eval] step=600 | PPL=11.992 | R=0.8987 [OK]
+  [B] step 625/1200 | VQA=0.084 | IMG=18.510 | LM=2.427
+  [B] step 650/1200 | VQA=0.029 | IMG=17.752 | LM=2.637
+  [B] step 675/1200 | VQA=0.020 | IMG=17.904 | LM=2.844
+  [B] step 700/1200 | VQA=0.002 | IMG=17.359 | LM=2.728
+  [B] step 725/1200 | VQA=0.012 | IMG=17.633 | LM=2.565
+  [B] step 750/1200 | VQA=0.002 | IMG=17.961 | LM=2.495
+  [B] step 775/1200 | VQA=0.014 | IMG=17.479 | LM=2.675
+  [B] step 800/1200 | VQA=0.001 | IMG=17.436 | LM=2.188
+  [B] step 825/1200 | VQA=0.001 | IMG=17.778 | LM=2.709
+  [B] step 850/1200 | VQA=0.024 | IMG=17.257 | LM=2.258
+  [B] step 875/1200 | VQA=0.038 | IMG=17.041 | LM=2.269
+  [B] step 900/1200 | VQA=0.030 | IMG=17.637 | LM=2.249
+  [Eval] step=900 | PPL=11.992 | R=0.8987 [OK]
+  [B] step 925/1200 | VQA=0.001 | IMG=17.359 | LM=2.373
+  [B] step 950/1200 | VQA=0.004 | IMG=18.211 | LM=2.651
+  [B] step 975/1200 | VQA=0.001 | IMG=17.330 | LM=2.578
+  [B] step 1000/1200 | VQA=0.001 | IMG=17.536 | LM=2.356
+  [B] step 1025/1200 | VQA=0.001 | IMG=17.889 | LM=2.806
+  [B] step 1050/1200 | VQA=0.001 | IMG=18.230 | LM=2.669
+  [B] step 1075/1200 | VQA=0.000 | IMG=17.774 | LM=2.495
+  [B] step 1100/1200 | VQA=0.002 | IMG=18.644 | LM=2.730
+  [B] step 1125/1200 | VQA=0.000 | IMG=17.589 | LM=3.106
+  [B] step 1150/1200 | VQA=0.000 | IMG=16.814 | LM=2.433
+  [B] step 1175/1200 | VQA=0.066 | IMG=17.606 | LM=2.877
+  [B] step 1200/1200 | VQA=0.001 | IMG=17.692 | LM=2.243
+  [Eval] step=1200 | PPL=12.346 | R=0.9252 [OK]
+Epoch 1/1 done
+Part B checkpoint → weights/lm_partb_abl_no_replay.pt
+  → VQA=98.5% | R=0.9252
+
+=== Ablation: Weak (λ=0.05, γ=0.05) ===
+SmolLM2 loaded | d=960 | vocab=49152
+VQ-VAE loaded from weights/vqvae_best.pt
+[BASELINE] PPL0 (pre-expansion, 49152 tokens) = 8.674  ← expected ≈ 8
+Vocabulary expanded: 49152 → 49410 tokens
+  <image>=49152, </image>=49153, vis=[49154, 49410)
+Overlay embedding hook attached to embed_tokens and lm_head
+
+--- Projector Warm-Up ---
+  Warmup epoch 1/5 | loss=9.6913
+  Warmup epoch 2/5 | loss=8.8693
+  Warmup epoch 3/5 | loss=8.1309
+  Warmup epoch 4/5 | loss=7.4663
+  Warmup epoch 5/5 | loss=6.8700
+
+--- Embedding Transplant ---
+Norm ratio after transplant: 7.2986 (target: [0.3, 3.0])
+  → WARNING: norm ratio 7.2986 out of range [0.3, 3.0]
+  → Rescaled visual rows by 0.1370
+Norm ratio (visual/text): 1.0000 [OK]
+trainable params: 3,276,800 || all params: 365,345,600 || trainable%: 0.8969
+Trainable params: 0.8969% (should be <1%)
+[BASELINE] PPL0 = 10.522 (after vocab expansion to 49410 tokens, expected ≈ 11)
+
+=== Part B Mixed Training (λ=0.05, γ_img=0.05) ===
+Steps/epoch=1200 | Total steps=1200
+  [B] step 25/1200 | VQA=11.296 | IMG=12.692 | LM=2.645
+  [B] step 50/1200 | VQA=9.346 | IMG=13.308 | LM=2.544
+  [B] step 75/1200 | VQA=8.169 | IMG=12.514 | LM=2.624
+  [B] step 100/1200 | VQA=8.408 | IMG=12.842 | LM=2.214
+  [B] step 125/1200 | VQA=7.507 | IMG=12.729 | LM=2.198
+  [B] step 150/1200 | VQA=5.803 | IMG=12.491 | LM=2.189
+  [B] step 175/1200 | VQA=3.189 | IMG=12.664 | LM=2.392
+  [B] step 200/1200 | VQA=1.331 | IMG=12.160 | LM=2.212
+  [B] step 225/1200 | VQA=0.776 | IMG=12.983 | LM=2.464
+  [B] step 250/1200 | VQA=0.486 | IMG=12.577 | LM=2.294
+  [B] step 275/1200 | VQA=0.396 | IMG=11.243 | LM=2.417
+  [B] step 300/1200 | VQA=0.136 | IMG=9.517 | LM=2.292
+  [Eval] step=300 | PPL=10.380 | R=0.9864 [OK]
+  [B] step 325/1200 | VQA=0.242 | IMG=8.095 | LM=3.126
+  [B] step 350/1200 | VQA=0.600 | IMG=7.813 | LM=2.174
+  [B] step 375/1200 | VQA=0.104 | IMG=7.198 | LM=2.474
+  [B] step 400/1200 | VQA=0.050 | IMG=7.051 | LM=2.257
+  [B] step 425/1200 | VQA=0.015 | IMG=6.907 | LM=2.046
+  [B] step 450/1200 | VQA=0.233 | IMG=6.852 | LM=2.272
+  [B] step 475/1200 | VQA=0.283 | IMG=6.705 | LM=2.222
+  [B] step 500/1200 | VQA=0.035 | IMG=6.306 | LM=2.116
+  [B] step 525/1200 | VQA=0.032 | IMG=6.057 | LM=2.578
+  [B] step 550/1200 | VQA=0.013 | IMG=6.284 | LM=2.253
+  [B] step 575/1200 | VQA=0.058 | IMG=6.017 | LM=2.098
+  [B] step 600/1200 | VQA=0.040 | IMG=5.851 | LM=1.821
+  [Eval] step=600 | PPL=8.987 | R=0.8541 [OK]
+  [B] step 625/1200 | VQA=0.009 | IMG=5.550 | LM=2.421
+  [B] step 650/1200 | VQA=0.002 | IMG=5.459 | LM=2.158
+  [B] step 675/1200 | VQA=0.037 | IMG=5.231 | LM=2.007
+  [B] step 700/1200 | VQA=0.043 | IMG=5.328 | LM=2.218
+  [B] step 725/1200 | VQA=0.006 | IMG=4.888 | LM=2.078
+  [B] step 750/1200 | VQA=0.047 | IMG=4.876 | LM=2.216
+  [B] step 775/1200 | VQA=0.001 | IMG=5.103 | LM=2.216
+  [B] step 800/1200 | VQA=0.004 | IMG=4.672 | LM=2.293
+  [B] step 825/1200 | VQA=0.001 | IMG=4.437 | LM=1.996
+  [B] step 850/1200 | VQA=0.000 | IMG=5.124 | LM=2.047
+  [B] step 875/1200 | VQA=0.001 | IMG=4.774 | LM=2.061
+  [B] step 900/1200 | VQA=0.004 | IMG=4.552 | LM=1.942
+  [Eval] step=900 | PPL=7.828 | R=0.7440 [OK]
+  [B] step 925/1200 | VQA=0.010 | IMG=4.467 | LM=2.113
+  [B] step 950/1200 | VQA=0.002 | IMG=4.238 | LM=2.071
+  [B] step 975/1200 | VQA=0.001 | IMG=4.660 | LM=2.222
+  [B] step 1000/1200 | VQA=0.001 | IMG=4.060 | LM=2.064
+  [B] step 1025/1200 | VQA=0.002 | IMG=4.784 | LM=2.487
+  [B] step 1050/1200 | VQA=0.000 | IMG=4.070 | LM=2.094
+  [B] step 1075/1200 | VQA=0.000 | IMG=3.754 | LM=1.956
+  [B] step 1100/1200 | VQA=0.071 | IMG=3.661 | LM=1.843
+  [B] step 1125/1200 | VQA=0.021 | IMG=3.750 | LM=2.152
+  [B] step 1150/1200 | VQA=0.000 | IMG=3.979 | LM=1.945
+  [B] step 1175/1200 | VQA=0.000 | IMG=3.772 | LM=1.901
+  [B] step 1200/1200 | VQA=0.000 | IMG=3.603 | LM=1.869
+  [Eval] step=1200 | PPL=7.291 | R=0.6929 [OK]
+Epoch 1/1 done
+Part B checkpoint → weights/lm_partb_abl_weak.pt
+  → VQA=99.5% | R=0.6929
+
+=== Ablation: Baseline (λ=0.2, γ=0.5) ===
+SmolLM2 loaded | d=960 | vocab=49152
+VQ-VAE loaded from weights/vqvae_best.pt
+[BASELINE] PPL0 (pre-expansion, 49152 tokens) = 8.674  ← expected ≈ 8
+Vocabulary expanded: 49152 → 49410 tokens
+  <image>=49152, </image>=49153, vis=[49154, 49410)
+Overlay embedding hook attached to embed_tokens and lm_head
+
+--- Projector Warm-Up ---
+  Warmup epoch 1/5 | loss=9.9183
+  Warmup epoch 2/5 | loss=9.0909
+  Warmup epoch 3/5 | loss=8.3473
+  Warmup epoch 4/5 | loss=7.6778
+  Warmup epoch 5/5 | loss=7.0767
+
+--- Embedding Transplant ---
+Norm ratio after transplant: 7.3902 (target: [0.3, 3.0])
+  → WARNING: norm ratio 7.3902 out of range [0.3, 3.0]
+  → Rescaled visual rows by 0.1353
+Norm ratio (visual/text): 1.0000 [OK]
+trainable params: 3,276,800 || all params: 365,345,600 || trainable%: 0.8969
+Trainable params: 0.8969% (should be <1%)
+[BASELINE] PPL0 = 14.944 (after vocab expansion to 49410 tokens, expected ≈ 11)
+
+=== Part B Mixed Training (λ=0.2, γ_img=0.5) ===
+Steps/epoch=1200 | Total steps=1200
+  [B] step 25/1200 | VQA=17.872 | IMG=16.253 | LM=3.055
+  [B] step 50/1200 | VQA=17.598 | IMG=16.000 | LM=2.670
+  [B] step 75/1200 | VQA=17.429 | IMG=16.368 | LM=2.987
+  [B] step 100/1200 | VQA=14.701 | IMG=15.372 | LM=2.693
+  [B] step 125/1200 | VQA=11.073 | IMG=14.516 | LM=2.434
+  [B] step 150/1200 | VQA=9.575 | IMG=14.037 | LM=2.408
+  [B] step 175/1200 | VQA=7.767 | IMG=13.396 | LM=2.341
+  [B] step 200/1200 | VQA=4.153 | IMG=12.823 | LM=2.181
+  [B] step 225/1200 | VQA=1.356 | IMG=11.941 | LM=2.338
+  [B] step 250/1200 | VQA=1.068 | IMG=10.557 | LM=2.250
+  [B] step 275/1200 | VQA=1.118 | IMG=8.740 | LM=2.647
+  [B] step 300/1200 | VQA=0.667 | IMG=7.649 | LM=2.813
+  [Eval] step=300 | PPL=12.219 | R=0.8177 [OK]
+  [B] step 325/1200 | VQA=0.422 | IMG=6.651 | LM=2.227
+  [B] step 350/1200 | VQA=0.134 | IMG=6.340 | LM=2.198
+  [B] step 375/1200 | VQA=0.132 | IMG=6.154 | LM=2.441
+  [B] step 400/1200 | VQA=0.142 | IMG=5.816 | LM=2.175
+  [B] step 425/1200 | VQA=0.416 | IMG=6.374 | LM=2.094
+  [B] step 450/1200 | VQA=0.146 | IMG=5.557 | LM=2.243
+  [B] step 475/1200 | VQA=0.150 | IMG=5.400 | LM=2.190
+  [B] step 500/1200 | VQA=0.087 | IMG=5.342 | LM=2.328
+  [B] step 525/1200 | VQA=0.086 | IMG=5.313 | LM=2.250
+  [B] step 550/1200 | VQA=0.095 | IMG=4.815 | LM=2.070
+  [B] step 575/1200 | VQA=0.162 | IMG=5.065 | LM=2.026
+  [B] step 600/1200 | VQA=0.016 | IMG=4.875 | LM=2.057
+  [Eval] step=600 | PPL=8.410 | R=0.5627 [OK]
+  [B] step 625/1200 | VQA=0.034 | IMG=4.751 | LM=1.891
+  [B] step 650/1200 | VQA=0.004 | IMG=4.643 | LM=2.054
+  [B] step 675/1200 | VQA=0.090 | IMG=4.133 | LM=2.255
+  [B] step 700/1200 | VQA=0.011 | IMG=4.421 | LM=1.837
+  [B] step 725/1200 | VQA=0.022 | IMG=4.087 | LM=2.133
+  [B] step 750/1200 | VQA=0.021 | IMG=4.247 | LM=2.009
+  [B] step 775/1200 | VQA=0.002 | IMG=3.811 | LM=2.117
+  [B] step 800/1200 | VQA=0.002 | IMG=3.281 | LM=1.926
+  [B] step 825/1200 | VQA=0.025 | IMG=3.587 | LM=1.893
+  [B] step 850/1200 | VQA=0.002 | IMG=3.601 | LM=2.069
+  [B] step 875/1200 | VQA=0.002 | IMG=3.092 | LM=2.243
+  [B] step 900/1200 | VQA=0.002 | IMG=3.419 | LM=2.003
+  [Eval] step=900 | PPL=7.339 | R=0.4911 [OK]
+  [B] step 925/1200 | VQA=0.001 | IMG=3.084 | LM=2.104
+  [B] step 950/1200 | VQA=0.005 | IMG=3.096 | LM=1.946
+  [B] step 975/1200 | VQA=0.001 | IMG=2.943 | LM=1.973
+  [B] step 1000/1200 | VQA=0.003 | IMG=2.382 | LM=1.981
+  [B] step 1025/1200 | VQA=0.005 | IMG=2.462 | LM=1.809
+  [B] step 1050/1200 | VQA=0.001 | IMG=2.289 | LM=1.977
+  [B] step 1075/1200 | VQA=0.005 | IMG=2.125 | LM=1.805
+  [B] step 1100/1200 | VQA=0.002 | IMG=1.740 | LM=1.958
+  [B] step 1125/1200 | VQA=0.039 | IMG=1.862 | LM=1.883
+  [B] step 1150/1200 | VQA=0.001 | IMG=1.811 | LM=2.109
+  [B] step 1175/1200 | VQA=0.002 | IMG=1.782 | LM=1.889
+  [B] step 1200/1200 | VQA=0.001 | IMG=1.819 | LM=1.893
+  [Eval] step=1200 | PPL=6.937 | R=0.4642 [OK]
+Epoch 1/1 done
+Part B checkpoint → weights/lm_partb_abl_baseline.pt
+  → VQA=100.0% | R=0.4642
+
+=== Ablation: Strong (λ=0.5, γ=0.5) ===
+SmolLM2 loaded | d=960 | vocab=49152
+VQ-VAE loaded from weights/vqvae_best.pt
+[BASELINE] PPL0 (pre-expansion, 49152 tokens) = 8.674  ← expected ≈ 8
+Vocabulary expanded: 49152 → 49410 tokens
+  <image>=49152, </image>=49153, vis=[49154, 49410)
+Overlay embedding hook attached to embed_tokens and lm_head
+
+--- Projector Warm-Up ---
+  Warmup epoch 1/5 | loss=9.9897
+  Warmup epoch 2/5 | loss=9.1528
+  Warmup epoch 3/5 | loss=8.4017
+  Warmup epoch 4/5 | loss=7.7262
+  Warmup epoch 5/5 | loss=7.1203
+
+--- Embedding Transplant ---
+Norm ratio after transplant: 7.4349 (target: [0.3, 3.0])
+  → WARNING: norm ratio 7.4349 out of range [0.3, 3.0]
+  → Rescaled visual rows by 0.1345
+Norm ratio (visual/text): 1.0000 [OK]
+trainable params: 3,276,800 || all params: 365,345,600 || trainable%: 0.8969
+Trainable params: 0.8969% (should be <1%)
+[BASELINE] PPL0 = 9.079 (after vocab expansion to 49410 tokens, expected ≈ 11)
+
+=== Part B Mixed Training (λ=0.5, γ_img=0.5) ===
+Steps/epoch=1200 | Total steps=1200
+  [B] step 25/1200 | VQA=8.710 | IMG=13.841 | LM=2.113
+  [B] step 50/1200 | VQA=9.001 | IMG=13.406 | LM=2.254
+  [B] step 75/1200 | VQA=8.390 | IMG=13.029 | LM=2.245
+  [B] step 100/1200 | VQA=7.956 | IMG=13.509 | LM=2.130
+  [B] step 125/1200 | VQA=7.177 | IMG=13.372 | LM=2.257
+  [B] step 150/1200 | VQA=5.114 | IMG=12.508 | LM=2.339
+  [B] step 175/1200 | VQA=4.706 | IMG=11.896 | LM=2.213
+  [B] step 200/1200 | VQA=1.241 | IMG=11.482 | LM=2.612
+  [B] step 225/1200 | VQA=1.403 | IMG=8.953 | LM=2.041
+  [B] step 250/1200 | VQA=0.682 | IMG=7.652 | LM=2.394
+  [B] step 275/1200 | VQA=0.617 | IMG=6.690 | LM=2.213
+  [B] step 300/1200 | VQA=0.294 | IMG=6.187 | LM=2.301
+  [Eval] step=300 | PPL=9.105 | R=1.0029 [OK]
+  [B] step 325/1200 | VQA=0.268 | IMG=5.872 | LM=2.310
+  [B] step 350/1200 | VQA=0.222 | IMG=5.663 | LM=2.090
+  [B] step 375/1200 | VQA=0.176 | IMG=5.602 | LM=2.235
+  [B] step 400/1200 | VQA=0.056 | IMG=5.367 | LM=1.978
+  [B] step 425/1200 | VQA=0.181 | IMG=5.354 | LM=1.931
+  [B] step 450/1200 | VQA=0.163 | IMG=5.240 | LM=2.331
+  [B] step 475/1200 | VQA=0.014 | IMG=4.969 | LM=2.188
+  [B] step 500/1200 | VQA=0.126 | IMG=5.014 | LM=2.014
+  [B] step 525/1200 | VQA=0.004 | IMG=4.765 | LM=1.988
+  [B] step 550/1200 | VQA=0.025 | IMG=4.360 | LM=2.196
+  [B] step 575/1200 | VQA=0.038 | IMG=4.620 | LM=2.053
+  [B] step 600/1200 | VQA=0.003 | IMG=4.755 | LM=2.057
+  [Eval] step=600 | PPL=7.276 | R=0.8015 [OK]
+  [B] step 625/1200 | VQA=0.054 | IMG=4.293 | LM=2.005
+  [B] step 650/1200 | VQA=0.056 | IMG=4.204 | LM=2.030
+  [B] step 675/1200 | VQA=0.005 | IMG=4.126 | LM=1.939
+  [B] step 700/1200 | VQA=0.012 | IMG=3.920 | LM=2.023
+  [B] step 725/1200 | VQA=0.002 | IMG=4.171 | LM=1.709
+  [B] step 750/1200 | VQA=0.014 | IMG=3.784 | LM=2.057
+  [B] step 775/1200 | VQA=0.041 | IMG=3.250 | LM=1.850
+  [B] step 800/1200 | VQA=0.001 | IMG=3.717 | LM=1.998
+  [B] step 825/1200 | VQA=0.007 | IMG=3.553 | LM=1.853
+  [B] step 850/1200 | VQA=0.002 | IMG=3.008 | LM=2.024
+  [B] step 875/1200 | VQA=0.005 | IMG=2.851 | LM=1.896
+  [B] step 900/1200 | VQA=0.001 | IMG=2.766 | LM=2.054
+  [Eval] step=900 | PPL=6.701 | R=0.7380 [OK]
+  [B] step 925/1200 | VQA=0.001 | IMG=2.510 | LM=2.006
+  [B] step 950/1200 | VQA=0.001 | IMG=2.273 | LM=1.852
+  [B] step 975/1200 | VQA=0.001 | IMG=2.775 | LM=2.171
+  [B] step 1000/1200 | VQA=0.001 | IMG=2.535 | LM=1.897
+  [B] step 1025/1200 | VQA=0.001 | IMG=2.280 | LM=1.893
+  [B] step 1050/1200 | VQA=0.002 | IMG=2.541 | LM=1.732
+  [B] step 1075/1200 | VQA=0.001 | IMG=2.481 | LM=1.986
+  [B] step 1100/1200 | VQA=0.001 | IMG=2.213 | LM=1.870
+  [B] step 1125/1200 | VQA=0.004 | IMG=2.098 | LM=1.756
+  [B] step 1150/1200 | VQA=0.002 | IMG=1.880 | LM=1.762
+  [B] step 1175/1200 | VQA=0.002 | IMG=1.877 | LM=1.787
+  [B] step 1200/1200 | VQA=0.002 | IMG=2.112 | LM=1.587
+  [Eval] step=1200 | PPL=6.350 | R=0.6994 [OK]
+Epoch 1/1 done
+Part B checkpoint → weights/lm_partb_abl_strong.pt
+  → VQA=100.0% | R=0.6994
+
+=== Table 3: Part B Mixed Training Ablation ===
+Condition         λ  γ_img   VQA (%)        R
+No replay      0.00   0.00     98.50   0.9252
+Weak           0.05   0.05     99.50   0.6929
+Baseline       0.20   0.50    100.00   0.4642
+Strong         0.50   0.50    100.00   0.6994
+Saved → logs_b_ablation_lm\hyperparams.json
+Saved → logs_b_ablation_lm\checks.json
+Saved → logs_b_ablation_lm\training_history.json
+Saved → logs_b_ablation_lm\generations.jsonl
+Peak VRAM: 3.26 GB
+Total time: 100.65 min
+
+Part B complete.
+(base) PS G:\Rabia-Salman\DVLM_PA3> python run_part_b.py --stage break_protection
+Device: cuda
+VQVAE OK | params=187,299 (expected ≈187K)
+  loss_vq=1.8727 | loss_recon=1.2510 | loss_cb=0.4973 | loss_commit=0.4973
+
+Generating synthetic dataset...
+Grid saved → plots/synthetic_grid.png
+Dataset: 4800 train, 1200 val
+`torch_dtype` is deprecated! Use `dtype` instead!
+SmolLM2 loaded | d=960 | vocab=49152
+VQ-VAE loaded from weights/vqvae_best.pt
+[BASELINE] PPL0 (pre-expansion, 49152 tokens) = 8.674  ← expected ≈ 8
+Vocabulary expanded: 49152 → 49410 tokens
+  <image>=49152, </image>=49153, vis=[49154, 49410)
+Overlay embedding hook attached to embed_tokens and lm_head
+
+--- Projector Warm-Up ---
+  Warmup epoch 1/5 | loss=9.7207
+  Warmup epoch 2/5 | loss=8.9098
+  Warmup epoch 3/5 | loss=8.1821
+  Warmup epoch 4/5 | loss=7.5277
+  Warmup epoch 5/5 | loss=6.9406
+
+--- Embedding Transplant ---
+Norm ratio after transplant: 7.3393 (target: [0.3, 3.0])
+  → WARNING: norm ratio 7.3393 out of range [0.3, 3.0]
+  → Rescaled visual rows by 0.1363
+Norm ratio (visual/text): 1.0000 [OK]
+trainable params: 3,276,800 || all params: 365,345,600 || trainable%: 0.8969
+Trainable params: 0.8969% (should be <1%)
+[BASELINE] PPL0 = 10.363 (after vocab expansion to 49410 tokens, expected ≈ 11)
+
+=== Break-the-Protection Test (r=64, λ=0, γ=0) ===
+C:\Users\salma\anaconda3\Lib\site-packages\peft\tuners\tuners_utils.py:282: UserWarning: Already found a `peft_config` attribute in the model. This will lead to having multiple adapters in the model. Make sure to know what you are doing!
+  warnings.warn(
+
+=== Part B Mixed Training (λ=0.0, γ_img=0.0) ===
+Steps/epoch=1200 | Total steps=3600
+`use_cache=True` is incompatible with gradient checkpointing. Setting `use_cache=False`.
+  [B] step 25/3600 | VQA=8.658 | IMG=12.824 | LM=2.114
+  [B] step 50/3600 | VQA=9.210 | IMG=14.600 | LM=2.102
+  [B] step 75/3600 | VQA=8.764 | IMG=14.199 | LM=2.232
+  [B] step 100/3600 | VQA=8.173 | IMG=13.698 | LM=2.210
+  [B] step 125/3600 | VQA=7.414 | IMG=12.485 | LM=2.227
+  [B] step 150/3600 | VQA=7.300 | IMG=13.293 | LM=2.250
+  [B] step 175/3600 | VQA=5.756 | IMG=14.211 | LM=2.172
+  [B] step 200/3600 | VQA=4.365 | IMG=13.688 | LM=2.333
+  [B] step 225/3600 | VQA=3.025 | IMG=13.627 | LM=2.013
+  [B] step 250/3600 | VQA=2.556 | IMG=13.000 | LM=2.371
+  [B] step 275/3600 | VQA=1.533 | IMG=13.086 | LM=2.492
+  [B] step 300/3600 | VQA=1.660 | IMG=13.322 | LM=2.518
+  [Eval] step=300 | PPL=10.190 | R=0.9834 [OK]
+  [B] step 325/3600 | VQA=0.440 | IMG=13.374 | LM=2.710
+  [B] step 350/3600 | VQA=0.383 | IMG=13.573 | LM=2.266
+  [B] step 375/3600 | VQA=0.473 | IMG=13.908 | LM=2.351
+  [B] step 400/3600 | VQA=0.167 | IMG=14.653 | LM=2.200
+  [B] step 425/3600 | VQA=0.238 | IMG=15.150 | LM=2.494
+  [B] step 450/3600 | VQA=0.306 | IMG=15.988 | LM=2.404
+  [B] step 475/3600 | VQA=0.332 | IMG=14.579 | LM=2.471
+  [B] step 500/3600 | VQA=0.095 | IMG=16.642 | LM=2.489
+  [B] step 525/3600 | VQA=0.129 | IMG=17.050 | LM=2.414
+  [B] step 550/3600 | VQA=0.073 | IMG=17.397 | LM=2.666
+  [B] step 575/3600 | VQA=0.019 | IMG=17.433 | LM=2.366
+  [B] step 600/3600 | VQA=0.036 | IMG=17.654 | LM=3.049
+  [Eval] step=600 | PPL=10.881 | R=1.0500 [OK]
+  [B] step 625/3600 | VQA=0.060 | IMG=17.004 | LM=2.311
+  [B] step 650/3600 | VQA=0.162 | IMG=16.729 | LM=2.328
+  [B] step 675/3600 | VQA=0.014 | IMG=16.341 | LM=2.719
+  [B] step 700/3600 | VQA=0.122 | IMG=16.513 | LM=2.426
+  [B] step 725/3600 | VQA=0.013 | IMG=16.099 | LM=2.587
+  [B] step 750/3600 | VQA=0.039 | IMG=16.390 | LM=2.581
+  [B] step 775/3600 | VQA=0.005 | IMG=16.722 | LM=2.535
+  [B] step 800/3600 | VQA=0.009 | IMG=15.783 | LM=2.103
+  [B] step 825/3600 | VQA=0.017 | IMG=16.877 | LM=2.501
+  [B] step 850/3600 | VQA=0.015 | IMG=17.535 | LM=2.449
+  [B] step 875/3600 | VQA=0.007 | IMG=17.307 | LM=2.380
+  [B] step 900/3600 | VQA=0.004 | IMG=17.271 | LM=2.542
+  [Eval] step=900 | PPL=11.164 | R=1.0773 [OK]
+  [B] step 925/3600 | VQA=0.132 | IMG=17.297 | LM=2.346
+  [B] step 950/3600 | VQA=0.007 | IMG=16.459 | LM=2.449
+  [B] step 975/3600 | VQA=0.010 | IMG=16.919 | LM=2.280
+  [B] step 1000/3600 | VQA=0.029 | IMG=17.100 | LM=2.265
+  [B] step 1025/3600 | VQA=0.072 | IMG=18.200 | LM=2.202
+  [B] step 1050/3600 | VQA=0.035 | IMG=18.104 | LM=2.523
+  [B] step 1075/3600 | VQA=0.136 | IMG=17.521 | LM=2.516
+  [B] step 1100/3600 | VQA=0.246 | IMG=18.058 | LM=2.465
+  [B] step 1125/3600 | VQA=0.040 | IMG=18.573 | LM=2.433
+  [B] step 1150/3600 | VQA=0.095 | IMG=18.402 | LM=2.267
+  [B] step 1175/3600 | VQA=0.009 | IMG=19.812 | LM=2.412
+  [B] step 1200/3600 | VQA=0.011 | IMG=18.583 | LM=2.499
+  [Eval] step=1200 | PPL=11.930 | R=1.1512 [OK]
+Epoch 1/3 done
+  [B] step 1225/3600 | VQA=0.006 | IMG=18.305 | LM=2.194
+  [B] step 1250/3600 | VQA=0.014 | IMG=18.374 | LM=2.815
+  [B] step 1275/3600 | VQA=0.005 | IMG=18.056 | LM=2.514
+  [B] step 1300/3600 | VQA=0.004 | IMG=17.980 | LM=2.675
+  [B] step 1325/3600 | VQA=0.254 | IMG=17.896 | LM=2.619
+  [B] step 1350/3600 | VQA=0.142 | IMG=19.866 | LM=2.812
+  [B] step 1375/3600 | VQA=0.215 | IMG=19.571 | LM=3.009
+  [B] step 1400/3600 | VQA=0.069 | IMG=18.644 | LM=2.495
+  [B] step 1425/3600 | VQA=0.051 | IMG=16.405 | LM=2.587
+  [B] step 1450/3600 | VQA=0.054 | IMG=15.833 | LM=2.771
+  [B] step 1475/3600 | VQA=0.100 | IMG=18.078 | LM=2.137
+  [B] step 1500/3600 | VQA=0.003 | IMG=18.138 | LM=3.045
+  [Eval] step=1500 | PPL=13.704 | R=1.3224 [FORGETTING]
+  [B] step 1525/3600 | VQA=0.034 | IMG=17.548 | LM=2.148
+  [B] step 1550/3600 | VQA=0.074 | IMG=17.066 | LM=2.658
+  [B] step 1575/3600 | VQA=0.002 | IMG=17.180 | LM=2.295
+  [B] step 1600/3600 | VQA=0.006 | IMG=17.928 | LM=2.629
+  [B] step 1625/3600 | VQA=0.196 | IMG=18.547 | LM=2.633
+  [B] step 1650/3600 | VQA=0.027 | IMG=17.829 | LM=2.458
+  [B] step 1675/3600 | VQA=0.028 | IMG=18.279 | LM=2.677
+  [B] step 1700/3600 | VQA=0.000 | IMG=17.063 | LM=2.595
+  [B] step 1725/3600 | VQA=0.056 | IMG=17.995 | LM=2.569
+  [B] step 1750/3600 | VQA=0.003 | IMG=16.744 | LM=2.576
+  [B] step 1775/3600 | VQA=0.000 | IMG=16.821 | LM=2.505
+  [B] step 1800/3600 | VQA=0.006 | IMG=18.139 | LM=2.656
+  [Eval] step=1800 | PPL=12.838 | R=1.2388 [FORGETTING]
+  [B] step 1825/3600 | VQA=0.044 | IMG=18.405 | LM=2.620
+  [B] step 1850/3600 | VQA=0.001 | IMG=17.159 | LM=2.750
+  [B] step 1875/3600 | VQA=0.064 | IMG=16.871 | LM=2.439
+  [B] step 1900/3600 | VQA=0.036 | IMG=17.157 | LM=2.395
+  [B] step 1925/3600 | VQA=3.795 | IMG=17.668 | LM=2.764
+  [B] step 1950/3600 | VQA=0.252 | IMG=20.047 | LM=2.374
+  [B] step 1975/3600 | VQA=0.002 | IMG=18.732 | LM=3.241
+  [B] step 2000/3600 | VQA=0.000 | IMG=18.794 | LM=2.839
+  [B] step 2025/3600 | VQA=0.001 | IMG=18.668 | LM=2.453
+  [B] step 2050/3600 | VQA=0.000 | IMG=17.885 | LM=2.214
+  [B] step 2075/3600 | VQA=0.000 | IMG=18.339 | LM=2.608
+  [B] step 2100/3600 | VQA=0.001 | IMG=17.065 | LM=2.273
+  [Eval] step=2100 | PPL=14.377 | R=1.3874 [FORGETTING]
+  [B] step 2125/3600 | VQA=0.001 | IMG=16.916 | LM=2.860
+  [B] step 2150/3600 | VQA=0.134 | IMG=16.958 | LM=2.673
+  [B] step 2175/3600 | VQA=0.000 | IMG=19.176 | LM=2.852
+  [B] step 2200/3600 | VQA=0.001 | IMG=17.998 | LM=2.957
+  [B] step 2225/3600 | VQA=0.000 | IMG=17.882 | LM=2.874
+  [B] step 2250/3600 | VQA=0.001 | IMG=18.218 | LM=2.889
+  [B] step 2275/3600 | VQA=0.000 | IMG=17.972 | LM=2.518
+  [B] step 2300/3600 | VQA=0.000 | IMG=19.196 | LM=2.608
+  [B] step 2325/3600 | VQA=0.005 | IMG=19.608 | LM=3.012
+  [B] step 2350/3600 | VQA=0.033 | IMG=17.559 | LM=2.698
+  [B] step 2375/3600 | VQA=0.000 | IMG=16.634 | LM=2.457
+  [B] step 2400/3600 | VQA=0.000 | IMG=18.313 | LM=2.663
+  [Eval] step=2400 | PPL=13.534 | R=1.3060 [FORGETTING]
+Epoch 2/3 done
+  [B] step 2425/3600 | VQA=0.000 | IMG=19.786 | LM=2.536
+  [B] step 2450/3600 | VQA=0.000 | IMG=19.548 | LM=2.995
+  [B] step 2475/3600 | VQA=0.000 | IMG=20.301 | LM=2.678
+  [B] step 2500/3600 | VQA=0.000 | IMG=21.050 | LM=2.665
+  [B] step 2525/3600 | VQA=0.000 | IMG=20.386 | LM=2.418
+  [B] step 2550/3600 | VQA=0.000 | IMG=20.789 | LM=2.605
+  [B] step 2575/3600 | VQA=0.002 | IMG=20.770 | LM=2.388
+  [B] step 2600/3600 | VQA=0.104 | IMG=18.867 | LM=2.826
+  [B] step 2625/3600 | VQA=0.000 | IMG=19.953 | LM=2.649
+  [B] step 2650/3600 | VQA=0.000 | IMG=19.498 | LM=2.867
+  [B] step 2675/3600 | VQA=0.000 | IMG=20.651 | LM=2.405
+  [B] step 2700/3600 | VQA=0.000 | IMG=19.105 | LM=3.135
+  [Eval] step=2700 | PPL=16.092 | R=1.5529 [FORGETTING]
+  [B] step 2725/3600 | VQA=0.000 | IMG=20.171 | LM=2.885
+  [B] step 2750/3600 | VQA=0.000 | IMG=20.350 | LM=2.751
+  [B] step 2775/3600 | VQA=0.000 | IMG=20.201 | LM=3.001
+  [B] step 2800/3600 | VQA=0.000 | IMG=19.605 | LM=2.782
+  [B] step 2825/3600 | VQA=0.000 | IMG=19.345 | LM=2.657
+  [B] step 2850/3600 | VQA=0.000 | IMG=19.053 | LM=2.816
+  [B] step 2875/3600 | VQA=0.000 | IMG=19.664 | LM=2.608
+  [B] step 2900/3600 | VQA=0.000 | IMG=19.574 | LM=2.460
+  [B] step 2925/3600 | VQA=0.000 | IMG=19.149 | LM=2.806
+  [B] step 2950/3600 | VQA=0.001 | IMG=19.079 | LM=2.442
+  [B] step 2975/3600 | VQA=0.000 | IMG=19.364 | LM=3.195
+  [B] step 3000/3600 | VQA=0.000 | IMG=18.601 | LM=2.621
+  [Eval] step=3000 | PPL=16.776 | R=1.6189 [FORGETTING]
+  [B] step 3025/3600 | VQA=0.000 | IMG=19.727 | LM=2.700
+  [B] step 3050/3600 | VQA=0.000 | IMG=19.449 | LM=2.794
+  [B] step 3075/3600 | VQA=0.000 | IMG=20.617 | LM=3.022
+  [B] step 3100/3600 | VQA=0.000 | IMG=20.666 | LM=3.123
+  [B] step 3125/3600 | VQA=0.000 | IMG=19.589 | LM=3.189
+  [B] step 3150/3600 | VQA=0.000 | IMG=19.097 | LM=2.720
+  [B] step 3175/3600 | VQA=0.006 | IMG=18.301 | LM=2.783
+  [B] step 3200/3600 | VQA=0.000 | IMG=19.860 | LM=2.592
+  [B] step 3225/3600 | VQA=0.000 | IMG=19.224 | LM=2.601
+  [B] step 3250/3600 | VQA=0.000 | IMG=18.979 | LM=2.871
+  [B] step 3275/3600 | VQA=0.000 | IMG=18.135 | LM=3.432
+  [B] step 3300/3600 | VQA=0.001 | IMG=18.593 | LM=2.615
+  [Eval] step=3300 | PPL=16.719 | R=1.6134 [FORGETTING]
+  [B] step 3325/3600 | VQA=0.000 | IMG=18.464 | LM=3.026
+  [B] step 3350/3600 | VQA=0.000 | IMG=18.890 | LM=2.396
+  [B] step 3375/3600 | VQA=0.000 | IMG=19.708 | LM=2.733
+  [B] step 3400/3600 | VQA=0.000 | IMG=20.114 | LM=2.800
+  [B] step 3425/3600 | VQA=0.000 | IMG=20.097 | LM=2.602
+  [B] step 3450/3600 | VQA=0.004 | IMG=19.832 | LM=3.186
+  [B] step 3475/3600 | VQA=0.000 | IMG=18.502 | LM=2.954
+  [B] step 3500/3600 | VQA=0.000 | IMG=19.166 | LM=2.599
+  [B] step 3525/3600 | VQA=0.000 | IMG=19.460 | LM=2.958
+  [B] step 3550/3600 | VQA=0.000 | IMG=19.672 | LM=3.167
+  [B] step 3575/3600 | VQA=0.000 | IMG=19.351 | LM=2.747
+  [B] step 3600/3600 | VQA=0.000 | IMG=19.696 | LM=2.636
+  [Eval] step=3600 | PPL=16.303 | R=1.5732 [FORGETTING]
+Epoch 3/3 done
+Part B checkpoint → weights/lm_partb_break_protection.pt
+Break-protection result: R=1.5732  (expected >> 1.3)
+Saved → logs_b_break_protection\hyperparams.json
+Saved → logs_b_break_protection\checks.json
+Saved → logs_b_break_protection\training_history.json
+Saved → logs_b_break_protection\generations.jsonl
+Peak VRAM: 2.69 GB
+Total time: 71.45 min
+
+Part B complete.
+(base) PS G:\Rabia-Salman\DVLM_PA3> python run_part_b.py --stage ablation_vqvae                 
+Device: cuda
+VQVAE OK | params=187,299 (expected ≈187K)
+  loss_vq=1.9250 | loss_recon=1.3189 | loss_cb=0.4848 | loss_commit=0.4848
+
+Generating synthetic dataset...
+Grid saved → plots/synthetic_grid.png
+Dataset: 4800 train, 1200 val
+
+=== VQ-VAE Ablation (Table 2) ===
+
+--- VQ-VAE ablation: Baseline (K=256, β=0.25, EMA=False) ---
+Epoch   1/80 | recon=0.13965 | loss=0.38781 | perp=2.6 | dead=202
+Epoch  10/80 | recon=0.04223 | loss=1.02177 | perp=6.0 | dead=234
+Epoch  20/80 | recon=0.01759 | loss=1.37777 | perp=8.7 | dead=229
+Epoch  30/80 | recon=0.01311 | loss=1.08976 | perp=10.2 | dead=211
+Epoch  40/80 | recon=0.00381 | loss=0.40130 | perp=9.7 | dead=236
+Epoch  50/80 | recon=0.00105 | loss=0.01249 | perp=7.5 | dead=244
+Epoch  60/80 | recon=0.00065 | loss=0.00432 | perp=7.5 | dead=244
+Epoch  70/80 | recon=0.00050 | loss=0.00217 | perp=7.5 | dead=244
+Epoch  80/80 | recon=0.00041 | loss=0.00125 | perp=7.5 | dead=244
+
+Best recon MSE: 0.00041
+Final perplexity: 7.5 (target ≥ 200)
+Final dead codes: 244 (target: 0)
+Checkpoint saved → weights/vqvae_baseline.pt
+[VERIFY] Codebook usage perplexity = 7.5
+[VERIFY] Dead codes remaining = 244
+
+--- VQ-VAE ablation: A (K=128, β=0.25, EMA=False) ---
+Epoch   1/80 | recon=0.14017 | loss=0.40462 | perp=2.0 | dead=93
+Epoch  10/80 | recon=0.04717 | loss=1.51977 | perp=6.6 | dead=87
+Epoch  20/80 | recon=0.02095 | loss=1.82307 | perp=12.9 | dead=88
+Epoch  30/80 | recon=0.01154 | loss=1.80612 | perp=16.4 | dead=83
+Epoch  40/80 | recon=0.01013 | loss=1.90174 | perp=16.7 | dead=91
+Epoch  50/80 | recon=0.00978 | loss=2.07435 | perp=16.7 | dead=90
+Epoch  60/80 | recon=0.00962 | loss=2.17269 | perp=16.7 | dead=91
+Epoch  70/80 | recon=0.00965 | loss=2.27919 | perp=16.8 | dead=91
+Epoch  80/80 | recon=0.00951 | loss=2.37600 | perp=16.8 | dead=91
+
+Best recon MSE: 0.00931
+Final perplexity: 16.8 (target ≥ 200)
+Final dead codes: 91 (target: 0)
+Checkpoint saved → weights/vqvae_a.pt
+[VERIFY] Codebook usage perplexity = 16.7
+[VERIFY] Dead codes remaining = 93
+
+--- VQ-VAE ablation: B (K=256, β=1.0, EMA=False) ---
+Epoch   1/80 | recon=0.14018 | loss=0.45736 | perp=3.9 | dead=201
+Epoch  10/80 | recon=0.01617 | loss=0.02707 | perp=9.4 | dead=236
+Epoch  20/80 | recon=0.00316 | loss=0.00664 | perp=10.3 | dead=237
+Epoch  30/80 | recon=0.00093 | loss=0.00150 | perp=10.2 | dead=238
+Epoch  40/80 | recon=0.00059 | loss=0.00072 | perp=10.2 | dead=238
+Epoch  50/80 | recon=0.00047 | loss=0.00053 | perp=10.2 | dead=238
+Epoch  60/80 | recon=0.00041 | loss=0.00045 | perp=10.2 | dead=238
+Epoch  70/80 | recon=0.00036 | loss=0.00040 | perp=10.2 | dead=238
+Epoch  80/80 | recon=0.00033 | loss=0.00036 | perp=10.2 | dead=238
+
+Best recon MSE: 0.00033
+Final perplexity: 10.2 (target ≥ 200)
+Final dead codes: 238 (target: 0)
+Checkpoint saved → weights/vqvae_b.pt
+[VERIFY] Codebook usage perplexity = 10.2
+[VERIFY] Dead codes remaining = 238
+
+--- VQ-VAE ablation: C (K=256, β=0.25, EMA=True) ---
+Epoch   1/80 | recon=0.10614 | loss=0.12638 | perp=253.5 | dead=0
+Epoch  10/80 | recon=0.00101 | loss=0.00470 | perp=253.8 | dead=0
+Epoch  20/80 | recon=0.00045 | loss=0.00203 | perp=254.0 | dead=0
+Epoch  30/80 | recon=0.00030 | loss=0.00073 | perp=254.1 | dead=0
+Epoch  40/80 | recon=0.00029 | loss=0.00086 | perp=254.2 | dead=0
+Epoch  50/80 | recon=0.00023 | loss=0.00052 | perp=254.2 | dead=0
+Epoch  60/80 | recon=0.00022 | loss=0.00047 | perp=254.1 | dead=0
+Epoch  70/80 | recon=0.00020 | loss=0.00031 | perp=254.1 | dead=0
+Epoch  80/80 | recon=0.00019 | loss=0.00029 | perp=254.0 | dead=0
+
+Best recon MSE: 0.00019
+Final perplexity: 254.0 (target ≥ 200)
+Final dead codes: 0 (target: 0)
+Checkpoint saved → weights/vqvae_c.pt
+[VERIFY] Codebook usage perplexity = 190.4
+[VERIFY] Dead codes remaining = 0
+
+Table 2:
+Config         K     β   EMA     Perp      MSE        Δ
+Baseline     256  0.25 False      7.5  0.00041  -0.4697
+A            128  0.25 False     16.8  0.00951 -51.9470
+B            256  1.00 False     10.2  0.00033  -0.0142
+C            256  0.25  True    254.0  0.00019   0.0005
+Saved → logs_b_ablation_vqvae\hyperparams.json
+Saved → logs_b_ablation_vqvae\checks.json
+Saved → logs_b_ablation_vqvae\training_history.json
+Saved → logs_b_ablation_vqvae\generations.jsonl
+Peak VRAM: 0.03 GB
+Total time: 3.38 min
+
+Part B complete.

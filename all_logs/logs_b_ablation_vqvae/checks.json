@@ -1,0 +1,74 @@
+[
+  {
+    "name": "vqvae_baseline_perp",
+    "value": 7.5,
+    "passed": false,
+    "expected": ">= 200"
+  },
+  {
+    "name": "vqvae_baseline_mse",
+    "value": 0.000414,
+    "passed": true,
+    "expected": "<= 0.01"
+  },
+  {
+    "name": "vqvae_baseline_dead",
+    "value": 244,
+    "passed": false,
+    "expected": "0"
+  },
+  {
+    "name": "vqvae_a_perp",
+    "value": 16.8,
+    "passed": false,
+    "expected": ">= 200"
+  },
+  {
+    "name": "vqvae_a_mse",
+    "value": 0.009514,
+    "passed": true,
+    "expected": "<= 0.01"
+  },
+  {
+    "name": "vqvae_a_dead",
+    "value": 91,
+    "passed": false,
+    "expected": "0"
+  },
+  {
+    "name": "vqvae_b_perp",
+    "value": 10.2,
+    "passed": false,
+    "expected": ">= 200"
+  },
+  {
+    "name": "vqvae_b_mse",
+    "value": 0.000332,
+    "passed": true,
+    "expected": "<= 0.01"
+  },
+  {
+    "name": "vqvae_b_dead",
+    "value": 238,
+    "passed": false,
+    "expected": "0"
+  },
+  {
+    "name": "vqvae_c_perp",
+    "value": 254.0,
+    "passed": true,
+    "expected": ">= 200"
+  },
+  {
+    "name": "vqvae_c_mse",
+    "value": 0.000194,
+    "passed": true,
+    "expected": "<= 0.01"
+  },
+  {
+    "name": "vqvae_c_dead",
+    "value": 0,
+    "passed": true,
+    "expected": "0"
+  }
+]

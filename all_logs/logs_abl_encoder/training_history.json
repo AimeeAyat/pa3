@@ -1,0 +1,46 @@
+{
+  "encoder_clip": {
+    "steps": [],
+    "evals": [],
+    "summary": {
+      "d_v": 768,
+      "n_vis": 49,
+      "vqa_acc": 0.934,
+      "R": 0.586856,
+      "ppl": 5.0667
+    }
+  },
+  "encoder_dinov2": {
+    "steps": [],
+    "evals": [],
+    "summary": {
+      "d_v": 384,
+      "n_vis": 256,
+      "vqa_acc": 0.842,
+      "R": 0.564424,
+      "ppl": 4.873
+    }
+  },
+  "ablation_summary": {
+    "steps": [],
+    "evals": [],
+    "summary": {
+      "results": [
+        {
+          "encoder": "clip",
+          "d_v": 768,
+          "n_vis": 49,
+          "vqa_acc": 0.934,
+          "R": 0.5868564751200945
+        },
+        {
+          "encoder": "dinov2",
+          "d_v": 384,
+          "n_vis": 256,
+          "vqa_acc": 0.842,
+          "R": 0.5644240038520116
+        }
+      ]
+    }
+  }
+}

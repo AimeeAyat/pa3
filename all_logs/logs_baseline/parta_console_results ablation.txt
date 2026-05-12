@@ -1,0 +1,2252 @@
+(base) PS G:\Rabia-Salman\DVLM_PA3> python run_part_a.py --device cuda
+Device: cuda
+MLPConnector OK | params=1,660,800 (0.461% of 360M)
+Loading CLIP...
+Loading SmolLM2-360M...
+`torch_dtype` is deprecated! Use `dtype` instead!
+SmolLM2 loaded | d_LM=960 | vocab=49152
+PPL0 (baseline) = 8.634
+Phase 0 MG = 1.2838
+
+=== Phase 1: Connector Initialisation ===
+Connector params: 1660800 (0.4613% of LM)
+  [P1] step 50/312  loss=0.7545
+  [P1] step 100/312  loss=0.4557
+  [P1] step 150/312  loss=0.3603
+  [P1] step 200/312  loss=0.3260
+  [P1] step 250/312  loss=0.2495
+  [P1] step 300/312  loss=0.2791
+Epoch 1 | avg_loss=0.6489
+Connector saved → weights/connector_phaseA1.pt
+r_norm = 6.3671 (target: [0.3, 3.0])
+  → Rescaled connector by 0.4712
+  → r_norm after rescale = 3.0000
+Phase 1 MG = 1.2818
+
+Phase 1 caption samples (greedy):
+  [0] A airplane is visible in this photo.
+
+Now, let's try to identify the object in
+  [1] A airplane is visible in this photo. Does the answer 'airplane' correctly answers the question '
+  [2] A airplane is visible in this photo. Does the answer 'airplane' correctly answers the question '
+  [3] A airplane is visible in this photo. Does the sentence "A car is visible in this photo"
+  [4] A ship is visible in this photo. Does the image still have a ship in it after being rotated
+
+=== Phase 2: SFT + Replay (λ=0.2) ===
+trainable params: 3,276,800 || all params: 365,097,920 || trainable%: 0.8975
+  [P2] step 25 | L_VQA=8.2428 L_LM=2.2028
+  [P2] step 50 | L_VQA=6.8873 L_LM=2.2399
+  [P2] step 75 | L_VQA=5.3298 L_LM=2.1857
+  [P2] step 100 | L_VQA=4.8095 L_LM=2.2440
+  [P2] step 125 | L_VQA=4.9144 L_LM=2.2965
+  [P2] step 150 | L_VQA=3.1272 L_LM=2.1902
+  [P2] step 175 | L_VQA=1.6214 L_LM=2.1786
+  [P2] step 200 | L_VQA=1.5461 L_LM=2.1088
+  [P2] step 225 | L_VQA=0.8977 L_LM=2.4162
+  [P2] step 250 | L_VQA=0.5807 L_LM=2.0715
+  [P2] step 275 | L_VQA=0.3064 L_LM=2.1758
+  [P2] step 300 | L_VQA=0.2521 L_LM=2.3411
+  [Eval] step=300 | PPL=8.708 | R=1.0086
+  [P2] step 325 | L_VQA=0.3506 L_LM=2.3203
+  [P2] step 350 | L_VQA=0.0979 L_LM=2.2958
+  [P2] step 375 | L_VQA=0.2031 L_LM=2.2233
+  [P2] step 400 | L_VQA=0.0621 L_LM=2.2438
+  [P2] step 425 | L_VQA=0.1269 L_LM=2.0112
+  [P2] step 450 | L_VQA=0.0659 L_LM=2.2795
+  [P2] step 475 | L_VQA=0.1747 L_LM=2.3387
+  [P2] step 500 | L_VQA=0.1659 L_LM=1.9353
+  [P2] step 525 | L_VQA=0.0826 L_LM=2.1181
+  [P2] step 550 | L_VQA=0.1702 L_LM=2.4721
+  [P2] step 575 | L_VQA=0.1696 L_LM=2.2550
+  [P2] step 600 | L_VQA=0.3499 L_LM=2.1531
+  [Eval] step=600 | PPL=8.333 | R=0.9652
+  [P2] step 625 | L_VQA=0.0416 L_LM=1.7817
+  [P2] step 650 | L_VQA=0.0240 L_LM=2.3772
+  [P2] step 675 | L_VQA=0.0408 L_LM=2.1221
+  [P2] step 700 | L_VQA=0.0041 L_LM=2.1450
+  [P2] step 725 | L_VQA=0.0189 L_LM=1.9600
+  [P2] step 750 | L_VQA=0.1447 L_LM=2.2222
+  [P2] step 775 | L_VQA=0.0162 L_LM=1.8733
+  [P2] step 800 | L_VQA=0.0537 L_LM=1.9849
+  [P2] step 825 | L_VQA=0.0558 L_LM=1.8421
+  [P2] step 850 | L_VQA=0.0972 L_LM=1.9139
+  [P2] step 875 | L_VQA=0.1184 L_LM=1.9168
+  [P2] step 900 | L_VQA=0.0389 L_LM=2.0505
+  [Eval] step=900 | PPL=7.366 | R=0.8532
+  [P2] step 925 | L_VQA=0.0503 L_LM=1.7658
+  [P2] step 950 | L_VQA=0.0472 L_LM=1.7835
+  [P2] step 975 | L_VQA=0.0126 L_LM=2.1681
+  [P2] step 1000 | L_VQA=0.1815 L_LM=1.8731
+  [P2] step 1025 | L_VQA=0.0072 L_LM=1.8978
+  [P2] step 1050 | L_VQA=0.1926 L_LM=2.1943
+  [P2] step 1075 | L_VQA=0.0567 L_LM=1.7939
+  [P2] step 1100 | L_VQA=0.0426 L_LM=1.7741
+  [P2] step 1125 | L_VQA=0.0239 L_LM=2.0019
+  [P2] step 1150 | L_VQA=0.0035 L_LM=2.2191
+  [P2] step 1175 | L_VQA=0.1198 L_LM=2.0406
+  [P2] step 1200 | L_VQA=0.0072 L_LM=1.8896
+  [Eval] step=1200 | PPL=6.788 | R=0.7862
+  [P2] step 1225 | L_VQA=0.0015 L_LM=1.9571
+  [P2] step 1250 | L_VQA=0.0294 L_LM=1.9111
+  [P2] step 1275 | L_VQA=0.0140 L_LM=2.0872
+  [P2] step 1300 | L_VQA=1.2534 L_LM=1.8567
+  [P2] step 1325 | L_VQA=0.0155 L_LM=1.7628
+  [P2] step 1350 | L_VQA=0.0037 L_LM=1.9100
+  [P2] step 1375 | L_VQA=0.1300 L_LM=1.9238
+  [P2] step 1400 | L_VQA=0.2434 L_LM=1.9743
+  [P2] step 1425 | L_VQA=0.0209 L_LM=1.9887
+  [P2] step 1450 | L_VQA=0.0015 L_LM=1.9501
+  [P2] step 1475 | L_VQA=0.0819 L_LM=1.8937
+  [P2] step 1500 | L_VQA=0.0168 L_LM=1.8299
+  [Eval] step=1500 | PPL=6.425 | R=0.7442
+  [P2] step 1525 | L_VQA=0.0384 L_LM=1.6803
+  [P2] step 1550 | L_VQA=0.0163 L_LM=2.2313
+  [P2] step 1575 | L_VQA=0.0014 L_LM=1.9145
+  [P2] step 1600 | L_VQA=0.0065 L_LM=1.8993
+  [P2] step 1625 | L_VQA=0.0213 L_LM=1.8903
+  [P2] step 1650 | L_VQA=0.0018 L_LM=1.8332
+  [P2] step 1675 | L_VQA=0.0857 L_LM=1.8712
+  [P2] step 1700 | L_VQA=0.0152 L_LM=1.8053
+  [P2] step 1725 | L_VQA=0.0121 L_LM=1.6834
+  [P2] step 1750 | L_VQA=0.0004 L_LM=1.6813
+  [P2] step 1775 | L_VQA=0.0037 L_LM=1.8742
+  [P2] step 1800 | L_VQA=0.0004 L_LM=1.7949
+  [Eval] step=1800 | PPL=6.160 | R=0.7135
+  [P2] step 1825 | L_VQA=0.0008 L_LM=1.9537
+  [P2] step 1850 | L_VQA=0.0011 L_LM=1.7539
+  [P2] step 1875 | L_VQA=0.1309 L_LM=1.8670
+  [P2] step 1900 | L_VQA=0.0125 L_LM=1.6916
+  [P2] step 1925 | L_VQA=0.0662 L_LM=1.8776
+  [P2] step 1950 | L_VQA=0.0008 L_LM=1.9135
+  [P2] step 1975 | L_VQA=0.0007 L_LM=1.8131
+  [P2] step 2000 | L_VQA=0.0871 L_LM=1.8503
+  [P2] step 2025 | L_VQA=0.0599 L_LM=1.7746
+  [P2] step 2050 | L_VQA=0.0267 L_LM=1.8422
+  [P2] step 2075 | L_VQA=0.0044 L_LM=1.7228
+  [P2] step 2100 | L_VQA=0.0165 L_LM=1.7824
+  [Eval] step=2100 | PPL=5.908 | R=0.6843
+  [P2] step 2125 | L_VQA=0.0247 L_LM=1.6958
+  [P2] step 2150 | L_VQA=0.0046 L_LM=1.7149
+  [P2] step 2175 | L_VQA=0.0776 L_LM=1.7174
+  [P2] step 2200 | L_VQA=0.0042 L_LM=1.6655
+  [P2] step 2225 | L_VQA=0.0091 L_LM=1.9176
+  [P2] step 2250 | L_VQA=0.0085 L_LM=1.7376
+  [P2] step 2275 | L_VQA=0.1196 L_LM=1.7101
+  [P2] step 2300 | L_VQA=0.0150 L_LM=1.7562
+  [P2] step 2325 | L_VQA=0.0374 L_LM=1.6564
+  [P2] step 2350 | L_VQA=0.0763 L_LM=1.7237
+  [P2] step 2375 | L_VQA=0.0243 L_LM=2.0081
+  [P2] step 2400 | L_VQA=0.0550 L_LM=1.8341
+  [Eval] step=2400 | PPL=5.645 | R=0.6538
+  [P2] step 2425 | L_VQA=0.0007 L_LM=1.7725
+  [P2] step 2450 | L_VQA=0.0042 L_LM=1.6535
+  [P2] step 2475 | L_VQA=0.0008 L_LM=1.7915
+  [P2] step 2500 | L_VQA=0.0050 L_LM=1.7136
+  [P2] step 2525 | L_VQA=0.0034 L_LM=1.6533
+  [P2] step 2550 | L_VQA=0.0051 L_LM=1.6666
+  [P2] step 2575 | L_VQA=0.0007 L_LM=1.6612
+  [P2] step 2600 | L_VQA=0.0189 L_LM=1.7462
+  [P2] step 2625 | L_VQA=0.0428 L_LM=1.5988
+  [P2] step 2650 | L_VQA=0.0052 L_LM=1.5619
+  [P2] step 2675 | L_VQA=0.0037 L_LM=1.7196
+  [P2] step 2700 | L_VQA=0.0005 L_LM=1.6613
+  [Eval] step=2700 | PPL=5.314 | R=0.6155
+  [P2] step 2725 | L_VQA=0.0003 L_LM=1.8460
+  [P2] step 2750 | L_VQA=0.0163 L_LM=1.6117
+  [P2] step 2775 | L_VQA=0.0106 L_LM=1.7144
+  [P2] step 2800 | L_VQA=0.0006 L_LM=1.7461
+  [P2] step 2825 | L_VQA=0.0047 L_LM=1.6555
+  [P2] step 2850 | L_VQA=0.0663 L_LM=1.6081
+  [P2] step 2875 | L_VQA=0.0027 L_LM=1.6381
+  [P2] step 2900 | L_VQA=0.0504 L_LM=1.5125
+  [P2] step 2925 | L_VQA=0.0113 L_LM=1.8010
+  [P2] step 2950 | L_VQA=0.0029 L_LM=1.2468
+  [P2] step 2975 | L_VQA=0.0023 L_LM=1.7196
+  [P2] step 3000 | L_VQA=0.0007 L_LM=1.5082
+  [Eval] step=3000 | PPL=4.980 | R=0.5768
+  [P2] step 3025 | L_VQA=0.0585 L_LM=1.3259
+  [P2] step 3050 | L_VQA=0.0061 L_LM=1.6141
+  [P2] step 3075 | L_VQA=0.0034 L_LM=1.5145
+  [P2] step 3100 | L_VQA=0.0004 L_LM=1.7918
+  [P2] step 3125 | L_VQA=0.0325 L_LM=1.4364
+Phase 2 checkpoint → weights/connector_phaseA2.pt
+Phase 2 MG = 1.2699
+
+=== Phase 3: VQA Alignment (λ=0) ===
+Trainable params: 0.8975%
+  [P3] step 0 | L_VQA=0.0006
+  [P3] step 50 | L_VQA=0.0023
+  [P3] step 100 | L_VQA=0.0087
+  [P3] step 150 | L_VQA=0.0018
+  [P3] step 200 | L_VQA=0.0030
+  [P3] step 250 | L_VQA=0.0130
+  [P3] step 300 | L_VQA=0.0244
+  [P3] step 350 | L_VQA=0.0019
+  [P3] step 400 | L_VQA=0.0011
+  [P3] step 450 | L_VQA=0.0016
+  [P3] step 500 | L_VQA=0.0011
+  [P3] step 550 | L_VQA=0.2224
+  [P3] step 600 | L_VQA=0.0008
+  [P3] step 650 | L_VQA=0.0247
+  [P3] step 700 | L_VQA=0.0452
+  [P3] step 750 | L_VQA=0.0004
+  [P3] step 800 | L_VQA=0.0206
+  [P3] step 850 | L_VQA=0.0032
+  [P3] step 900 | L_VQA=0.0002
+  [P3] step 950 | L_VQA=0.1077
+  [P3] step 1000 | L_VQA=0.0004
+  [P3] step 1050 | L_VQA=0.0681
+  [P3] step 1100 | L_VQA=0.0015
+  [P3] step 1150 | L_VQA=0.0216
+  [P3] step 1200 | L_VQA=0.0009
+  [P3] step 1250 | L_VQA=0.0045
+  [P3] step 1300 | L_VQA=0.1277
+  [P3] step 1350 | L_VQA=0.0034
+  [P3] step 1400 | L_VQA=0.0005
+  [P3] step 1450 | L_VQA=0.0030
+  [P3] step 1500 | L_VQA=0.0012
+  [P3] step 1550 | L_VQA=0.0001
+  [P3] step 1600 | L_VQA=0.0017
+  [P3] step 1650 | L_VQA=0.0252
+  [P3] step 1700 | L_VQA=0.0006
+  [P3] step 1750 | L_VQA=0.0044
+  [P3] step 1800 | L_VQA=0.0133
+  [P3] step 1850 | L_VQA=0.0307
+  [P3] step 1900 | L_VQA=0.0134
+  [P3] step 1950 | L_VQA=0.0019
+  [P3] step 2000 | L_VQA=0.0035
+  [P3] step 2050 | L_VQA=0.0005
+  [P3] step 2100 | L_VQA=0.0004
+  [P3] step 2150 | L_VQA=0.0100
+  [P3] step 2200 | L_VQA=0.0123
+  [P3] step 2250 | L_VQA=0.0393
+  [P3] step 2300 | L_VQA=0.0021
+  [P3] step 2350 | L_VQA=0.0360
+  [P3] step 2400 | L_VQA=0.0189
+  [P3] step 2450 | L_VQA=0.0007
+  [P3] step 2500 | L_VQA=0.0004
+  [P3] step 2550 | L_VQA=0.1508
+  [P3] step 2600 | L_VQA=0.0002
+  [P3] step 2650 | L_VQA=0.0006
+  [P3] step 2700 | L_VQA=0.1134
+  [P3] step 2750 | L_VQA=0.0009
+  [P3] step 2800 | L_VQA=0.0036
+  [P3] step 2850 | L_VQA=0.0078
+  [P3] step 2900 | L_VQA=0.0022
+  [P3] step 2950 | L_VQA=0.0002
+  [P3] step 3000 | L_VQA=0.0006
+  [P3] step 3050 | L_VQA=0.0006
+  [P3] step 3100 | L_VQA=0.0152
+Epoch 1 | PPL=5.625 | R=0.6515
+Phase 3 checkpoint → weights/connector_phaseA3.pt
+Phase 3 MG = 1.2503
+
+=== Final Evaluation ===
+VQA overall accuracy: 96.53%
+Per-template: {'recognition': '91.2%', 'binary': '100.0%', 'abstraction': '94.0%', 'attribute': '98.2%', 'category': '99.4%'}
+Per-class: {'airplane': '86.4%', 'automobile': '99.5%', 'bird': '95.6%', 'cat': '94.9%', 'deer': '97.7%', 'dog': '96.8%', 'frog': '99.5%', 'horse': '97.8%', 'ship': '98.5%', 'truck': '98.6%'}
+Majority baseline: 36.00%
+Text-only baseline: 20.00%
+
+=== Qualitative Examples ===
+
+--- CORRECT (easy) ---
+  Class: airplane | Skill: recognition
+  Q: What object is shown?
+  GT: airplane  |  Pred: airplane  ✓
+  Top-5 tokens: ['air', 'bird', 'airs', 'plane', 't']
+  Class: airplane | Skill: binary
+  Q: Is there a airplane in this image?
+  GT: yes  |  Pred: yes  ✓
+  Top-5 tokens: ['yes', 'y', ' yes', ' Yes', 'no']
+
+--- CORRECT (hard) ---
+  Class: airplane | Skill: abstraction
+  Q: Is this a vehicle or a living thing?
+  GT: vehicle  |  Pred: vehicle  ✓
+  Top-5 tokens: ['vehicle', 'living', 'car', ' vehicle', 'person']
+  Class: airplane | Skill: attribute
+  Q: Can this fly?
+  GT: yes  |  Pred: yes  ✓
+  Top-5 tokens: ['yes', 'Yes', ' Yes', 'no', 'fly']
+
+--- FAILURE ---
+  Class: airplane | Skill: abstraction
+  Q: Is this a vehicle or a living thing?
+  GT: vehicle  |  Pred: living thing  ✗
+  Top-5 tokens: ['living', 'vehicle', 'car', 'human', 'flying']
+  Class: airplane | Skill: abstraction
+  Q: Is this a vehicle or a living thing?
+  GT: vehicle  |  Pred: living thing  ✗
+  Top-5 tokens: ['living', 'vehicle', 'car', ' vehicle', 'human']
+Training curves → plots/training_curves.png
+
+=== Modality Gap Summary ===
+
+=== MG Change Across Phases ===
+  phase0: MG=1.2838 | within_v=0.9299 | cross_match=-0.0336
+  phase1: MG=1.2818 | within_v=0.9970 | cross_match=0.0021
+  phase2: MG=1.2699 | within_v=0.9708 | cross_match=0.0043
+  phase3: MG=1.2503 | within_v=0.9354 | cross_match=0.0112
+Peak VRAM: 6.97 GB
+Total time: 98.44 min
+Saved → logs\hyperparams.json
+Saved → logs\checks.json
+Saved → logs\training_history.json
+Saved → logs\generations.jsonl
+
+Part A complete.
+(base) PS G:\Rabia-Salman\DVLM_PA3> python run_part_a.py --device cuda --ablation lambda                         
+Device: cuda
+MLPConnector OK | params=1,660,800 (0.461% of 360M)
+Loading CLIP...
+Loading SmolLM2-360M...
+`torch_dtype` is deprecated! Use `dtype` instead!
+SmolLM2 loaded | d_LM=960 | vocab=49152
+PPL0 (baseline) = 8.634
+Phase 0 MG = 1.2755
+
+=== Phase 1: Connector Initialisation ===
+Connector params: 1660800 (0.4613% of LM)
+  [P1] step 50/312  loss=1.2227
+  [P1] step 100/312  loss=0.7514
+  [P1] step 150/312  loss=0.3975
+  [P1] step 200/312  loss=0.3291
+  [P1] step 250/312  loss=0.3265
+  [P1] step 300/312  loss=0.3402
+Epoch 1 | avg_loss=0.8186
+Connector saved → weights/connector_phaseA1.pt
+r_norm = 7.0809 (target: [0.3, 3.0])
+  → Rescaled connector by 0.4237
+  → r_norm after rescale = 3.0000
+Phase 1 MG = 1.3016
+
+Phase 1 caption samples (greedy):
+  [0] Here is a picture of a airplane. The airplane is visible in the background. 
+
+Now,
+  [1] Here is a picture of a airplane. The airplane is visible in the background. 
+
+The first
+  [2]  here is a picture of a airplane.  I can see the airplane in the picture.  I
+  [3] Here is a picture of a airplane. This is a airplane. This is a plane. This is
+  [4] Here is a picture of a ship. The ship is in the water. I can see the ship
+
+--- λ ablation: λ=0.0 ---
+
+=== Phase 1: Connector Initialisation ===
+Connector params: 1660800 (0.4613% of LM)
+  [P1] step 50/312  loss=0.9367
+  [P1] step 100/312  loss=0.4258
+  [P1] step 150/312  loss=0.3876
+  [P1] step 200/312  loss=0.3847
+  [P1] step 250/312  loss=0.3496
+  [P1] step 300/312  loss=0.2752
+Epoch 1 | avg_loss=0.6630
+Connector saved → weights/connector_ablation_lam0.0_p1.pt
+
+=== Phase 2: SFT + Replay (λ=0.0) ===
+trainable params: 3,276,800 || all params: 365,097,920 || trainable%: 0.8975
+  [P2] step 25 | L_VQA=7.0412 L_LM=2.3756
+  [P2] step 50 | L_VQA=7.2139 L_LM=2.0108
+  [P2] step 75 | L_VQA=5.6370 L_LM=2.0715
+  [P2] step 100 | L_VQA=5.0014 L_LM=2.3138
+  [P2] step 125 | L_VQA=3.6820 L_LM=1.8873
+  [P2] step 150 | L_VQA=2.6836 L_LM=2.0478
+  [P2] step 175 | L_VQA=2.2296 L_LM=2.0676
+  [P2] step 200 | L_VQA=1.0118 L_LM=2.0304
+  [P2] step 225 | L_VQA=1.2113 L_LM=2.1425
+  [P2] step 250 | L_VQA=0.3550 L_LM=2.2369
+  [P2] step 275 | L_VQA=0.1826 L_LM=2.1923
+  [P2] step 300 | L_VQA=0.1688 L_LM=2.3978
+  [Eval] step=300 | PPL=8.708 | R=1.0086
+  [P2] step 325 | L_VQA=0.0961 L_LM=2.1555
+  [P2] step 350 | L_VQA=0.0462 L_LM=2.1193
+  [P2] step 375 | L_VQA=0.0165 L_LM=2.1130
+  [P2] step 400 | L_VQA=0.0286 L_LM=2.1080
+  [P2] step 425 | L_VQA=0.0184 L_LM=2.0444
+  [P2] step 450 | L_VQA=0.0182 L_LM=2.0889
+  [P2] step 475 | L_VQA=0.0253 L_LM=2.0712
+  [P2] step 500 | L_VQA=0.0671 L_LM=2.0637
+  [P2] step 525 | L_VQA=0.0219 L_LM=2.2922
+  [P2] step 550 | L_VQA=0.0119 L_LM=2.2116
+  [P2] step 575 | L_VQA=0.0911 L_LM=2.2805
+  [P2] step 600 | L_VQA=0.0156 L_LM=1.9459
+  [Eval] step=600 | PPL=8.794 | R=1.0185
+  [P2] step 625 | L_VQA=0.0807 L_LM=2.0935
+  [P2] step 650 | L_VQA=0.1923 L_LM=2.1305
+  [P2] step 675 | L_VQA=0.0015 L_LM=2.1590
+  [P2] step 700 | L_VQA=0.0959 L_LM=2.1697
+  [P2] step 725 | L_VQA=0.0059 L_LM=2.1745
+  [P2] step 750 | L_VQA=0.0787 L_LM=2.3041
+  [P2] step 775 | L_VQA=0.0169 L_LM=2.0266
+  [P2] step 800 | L_VQA=0.0222 L_LM=2.0940
+  [P2] step 825 | L_VQA=0.0063 L_LM=2.1625
+  [P2] step 850 | L_VQA=0.0727 L_LM=2.1622
+  [P2] step 875 | L_VQA=0.2203 L_LM=2.0797
+  [P2] step 900 | L_VQA=0.1202 L_LM=1.8165
+  [Eval] step=900 | PPL=8.873 | R=1.0277
+  [P2] step 925 | L_VQA=0.0402 L_LM=2.1698
+  [P2] step 950 | L_VQA=0.0205 L_LM=2.1737
+  [P2] step 975 | L_VQA=0.0012 L_LM=1.9349
+  [P2] step 1000 | L_VQA=0.0014 L_LM=2.7869
+  [P2] step 1025 | L_VQA=0.0381 L_LM=2.1881
+  [P2] step 1050 | L_VQA=0.0046 L_LM=2.1932
+  [P2] step 1075 | L_VQA=0.0036 L_LM=2.0812
+  [P2] step 1100 | L_VQA=0.0029 L_LM=2.1144
+  [P2] step 1125 | L_VQA=0.0031 L_LM=2.0032
+  [P2] step 1150 | L_VQA=0.5275 L_LM=2.0933
+  [P2] step 1175 | L_VQA=0.0301 L_LM=2.3954
+  [P2] step 1200 | L_VQA=0.2930 L_LM=2.1848
+  [Eval] step=1200 | PPL=8.872 | R=1.0276
+  [P2] step 1225 | L_VQA=0.1776 L_LM=1.9105
+  [P2] step 1250 | L_VQA=0.0094 L_LM=2.0184
+  [P2] step 1275 | L_VQA=0.0068 L_LM=2.2360
+  [P2] step 1300 | L_VQA=0.2284 L_LM=2.1678
+  [P2] step 1325 | L_VQA=0.0138 L_LM=2.3471
+  [P2] step 1350 | L_VQA=0.0622 L_LM=2.1748
+  [P2] step 1375 | L_VQA=0.0054 L_LM=2.2808
+  [P2] step 1400 | L_VQA=0.0031 L_LM=2.0928
+  [P2] step 1425 | L_VQA=0.0026 L_LM=2.1308
+  [P2] step 1450 | L_VQA=0.2336 L_LM=2.0063
+  [P2] step 1475 | L_VQA=0.2074 L_LM=2.0503
+  [P2] step 1500 | L_VQA=0.0012 L_LM=2.1343
+  [Eval] step=1500 | PPL=9.032 | R=1.0462
+  [P2] step 1525 | L_VQA=0.0089 L_LM=2.5170
+  [P2] step 1550 | L_VQA=0.0521 L_LM=2.3408
+  [P2] step 1575 | L_VQA=0.0539 L_LM=2.3094
+  [P2] step 1600 | L_VQA=0.0213 L_LM=2.2341
+  [P2] step 1625 | L_VQA=0.0388 L_LM=2.1921
+  [P2] step 1650 | L_VQA=0.0028 L_LM=2.3305
+  [P2] step 1675 | L_VQA=0.0528 L_LM=2.2983
+  [P2] step 1700 | L_VQA=0.0021 L_LM=2.2714
+  [P2] step 1725 | L_VQA=0.0176 L_LM=2.1657
+  [P2] step 1750 | L_VQA=0.0667 L_LM=2.3216
+  [P2] step 1775 | L_VQA=0.0244 L_LM=2.0687
+  [P2] step 1800 | L_VQA=0.0056 L_LM=2.2907
+  [Eval] step=1800 | PPL=9.009 | R=1.0435
+  [P2] step 1825 | L_VQA=0.0018 L_LM=2.0561
+  [P2] step 1850 | L_VQA=0.0015 L_LM=2.0377
+  [P2] step 1875 | L_VQA=0.0861 L_LM=2.0481
+  [P2] step 1900 | L_VQA=0.0088 L_LM=2.3721
+  [P2] step 1925 | L_VQA=0.0007 L_LM=1.9234
+  [P2] step 1950 | L_VQA=0.0154 L_LM=2.0172
+  [P2] step 1975 | L_VQA=0.0415 L_LM=2.4468
+  [P2] step 2000 | L_VQA=0.0011 L_LM=2.3861
+  [P2] step 2025 | L_VQA=0.0264 L_LM=2.1354
+  [P2] step 2050 | L_VQA=0.0659 L_LM=1.8167
+  [P2] step 2075 | L_VQA=0.0007 L_LM=2.2186
+  [P2] step 2100 | L_VQA=0.0072 L_LM=2.2312
+  [Eval] step=2100 | PPL=9.138 | R=1.0584
+  [P2] step 2125 | L_VQA=0.0008 L_LM=2.2651
+  [P2] step 2150 | L_VQA=0.0109 L_LM=2.3629
+  [P2] step 2175 | L_VQA=0.0279 L_LM=2.3465
+  [P2] step 2200 | L_VQA=0.0020 L_LM=2.4829
+  [P2] step 2225 | L_VQA=0.0004 L_LM=2.4337
+  [P2] step 2250 | L_VQA=0.0020 L_LM=1.9678
+  [P2] step 2275 | L_VQA=0.1044 L_LM=2.3576
+  [P2] step 2300 | L_VQA=0.0018 L_LM=1.8852
+  [P2] step 2325 | L_VQA=0.0101 L_LM=2.0681
+  [P2] step 2350 | L_VQA=0.0040 L_LM=2.2601
+  [P2] step 2375 | L_VQA=0.0043 L_LM=2.0862
+  [P2] step 2400 | L_VQA=0.0143 L_LM=2.3719
+  [Eval] step=2400 | PPL=9.048 | R=1.0480
+  [P2] step 2425 | L_VQA=0.0559 L_LM=2.3307
+  [P2] step 2450 | L_VQA=0.0034 L_LM=2.3273
+  [P2] step 2475 | L_VQA=0.0004 L_LM=2.3618
+  [P2] step 2500 | L_VQA=0.0003 L_LM=2.2098
+  [P2] step 2525 | L_VQA=0.0003 L_LM=2.4351
+  [P2] step 2550 | L_VQA=0.0075 L_LM=2.2371
+  [P2] step 2575 | L_VQA=0.0110 L_LM=2.1074
+  [P2] step 2600 | L_VQA=0.0006 L_LM=2.4523
+  [P2] step 2625 | L_VQA=0.0024 L_LM=2.2986
+  [P2] step 2650 | L_VQA=0.0094 L_LM=1.8113
+  [P2] step 2675 | L_VQA=0.0100 L_LM=1.9817
+  [P2] step 2700 | L_VQA=0.0353 L_LM=2.2624
+  [Eval] step=2700 | PPL=9.135 | R=1.0580
+  [P2] step 2725 | L_VQA=0.0651 L_LM=2.2776
+  [P2] step 2750 | L_VQA=0.0018 L_LM=2.1270
+  [P2] step 2775 | L_VQA=0.0686 L_LM=2.1810
+  [P2] step 2800 | L_VQA=0.1100 L_LM=2.5799
+  [P2] step 2825 | L_VQA=0.0028 L_LM=2.5126
+  [P2] step 2850 | L_VQA=0.1941 L_LM=2.2508
+  [P2] step 2875 | L_VQA=0.0036 L_LM=2.3884
+  [P2] step 2900 | L_VQA=0.0175 L_LM=2.2570
+  [P2] step 2925 | L_VQA=0.0007 L_LM=2.3898
+  [P2] step 2950 | L_VQA=0.0009 L_LM=2.1470
+  [P2] step 2975 | L_VQA=0.0014 L_LM=2.6919
+  [P2] step 3000 | L_VQA=0.0920 L_LM=2.2066
+  [Eval] step=3000 | PPL=9.742 | R=1.1284
+  [P2] step 3025 | L_VQA=0.0198 L_LM=2.1065
+  [P2] step 3050 | L_VQA=0.0997 L_LM=2.2275
+  [P2] step 3075 | L_VQA=0.0355 L_LM=2.3561
+  [P2] step 3100 | L_VQA=0.0035 L_LM=2.2993
+  [P2] step 3125 | L_VQA=0.0023 L_LM=2.1998
+Phase 2 checkpoint → weights/connector_ablation_lam0p0_p2.pt
+λ=0.0 | VQA acc=97.80% | R=1.1284
+
+--- λ ablation: λ=0.05 ---
+
+=== Phase 1: Connector Initialisation ===
+Connector params: 1660800 (0.4613% of LM)
+  [P1] step 50/312  loss=0.8748
+  [P1] step 100/312  loss=0.3341
+  [P1] step 150/312  loss=0.3427
+  [P1] step 200/312  loss=0.2610
+  [P1] step 250/312  loss=0.2965
+  [P1] step 300/312  loss=0.2447
+Epoch 1 | avg_loss=0.6732
+Connector saved → weights/connector_ablation_lam0.05_p1.pt
+
+=== Phase 2: SFT + Replay (λ=0.05) ===
+trainable params: 3,276,800 || all params: 365,097,920 || trainable%: 0.8975
+  [P2] step 25 | L_VQA=12.4289 L_LM=2.2630
+  [P2] step 50 | L_VQA=9.7851 L_LM=2.0691
+  [P2] step 75 | L_VQA=8.5142 L_LM=1.8734
+  [P2] step 100 | L_VQA=7.1461 L_LM=2.2021
+  [P2] step 125 | L_VQA=5.0718 L_LM=2.0482
+  [P2] step 150 | L_VQA=5.4919 L_LM=2.2057
+  [P2] step 175 | L_VQA=2.7707 L_LM=2.0767
+  [P2] step 200 | L_VQA=2.5407 L_LM=1.9669
+  [P2] step 225 | L_VQA=1.7144 L_LM=1.9357
+  [P2] step 250 | L_VQA=0.2939 L_LM=2.1195
+  [P2] step 275 | L_VQA=0.4255 L_LM=2.3406
+  [P2] step 300 | L_VQA=0.4247 L_LM=2.5038
+  [Eval] step=300 | PPL=8.734 | R=1.0116
+  [P2] step 325 | L_VQA=0.1702 L_LM=2.2833
+  [P2] step 350 | L_VQA=0.0771 L_LM=2.4317
+  [P2] step 375 | L_VQA=0.0714 L_LM=2.1120
+  [P2] step 400 | L_VQA=0.0693 L_LM=2.2949
+  [P2] step 425 | L_VQA=0.0623 L_LM=2.1780
+  [P2] step 450 | L_VQA=0.0650 L_LM=1.8319
+  [P2] step 475 | L_VQA=0.0041 L_LM=2.1246
+  [P2] step 500 | L_VQA=0.0124 L_LM=2.5331
+  [P2] step 525 | L_VQA=0.0076 L_LM=2.3488
+  [P2] step 550 | L_VQA=0.0573 L_LM=2.0373
+  [P2] step 575 | L_VQA=0.0126 L_LM=2.1485
+  [P2] step 600 | L_VQA=0.0084 L_LM=2.0938
+  [Eval] step=600 | PPL=8.633 | R=0.9999
+  [P2] step 625 | L_VQA=0.0144 L_LM=2.2386
+  [P2] step 650 | L_VQA=0.0167 L_LM=2.3141
+  [P2] step 675 | L_VQA=0.1027 L_LM=2.0047
+  [P2] step 700 | L_VQA=0.0159 L_LM=2.3063
+  [P2] step 725 | L_VQA=0.0022 L_LM=2.1798
+  [P2] step 750 | L_VQA=0.0454 L_LM=2.1791
+  [P2] step 775 | L_VQA=0.0944 L_LM=2.5552
+  [P2] step 800 | L_VQA=0.0126 L_LM=2.1586
+  [P2] step 825 | L_VQA=0.0180 L_LM=2.1233
+  [P2] step 850 | L_VQA=0.1117 L_LM=1.9593
+  [P2] step 875 | L_VQA=0.0436 L_LM=2.3039
+  [P2] step 900 | L_VQA=0.1652 L_LM=2.0345
+  [Eval] step=900 | PPL=8.180 | R=0.9475
+  [P2] step 925 | L_VQA=0.1952 L_LM=2.1648
+  [P2] step 950 | L_VQA=0.0043 L_LM=2.2000
+  [P2] step 975 | L_VQA=0.0059 L_LM=2.0581
+  [P2] step 1000 | L_VQA=0.0247 L_LM=2.1377
+  [P2] step 1025 | L_VQA=0.0022 L_LM=2.0654
+  [P2] step 1050 | L_VQA=0.0018 L_LM=2.0207
+  [P2] step 1075 | L_VQA=0.0086 L_LM=1.7381
+  [P2] step 1100 | L_VQA=0.0171 L_LM=2.1721
+  [P2] step 1125 | L_VQA=0.0050 L_LM=2.0488
+  [P2] step 1150 | L_VQA=0.0734 L_LM=2.0839
+  [P2] step 1175 | L_VQA=0.0714 L_LM=2.0814
+  [P2] step 1200 | L_VQA=0.0280 L_LM=2.0442
+  [Eval] step=1200 | PPL=7.551 | R=0.8746
+  [P2] step 1225 | L_VQA=0.0014 L_LM=2.1435
+  [P2] step 1250 | L_VQA=0.0396 L_LM=2.0218
+  [P2] step 1275 | L_VQA=0.0164 L_LM=1.9096
+  [P2] step 1300 | L_VQA=0.0024 L_LM=2.1786
+  [P2] step 1325 | L_VQA=0.0033 L_LM=2.0516
+  [P2] step 1350 | L_VQA=0.0009 L_LM=1.9466
+  [P2] step 1375 | L_VQA=0.0017 L_LM=1.9061
+  [P2] step 1400 | L_VQA=0.2188 L_LM=2.0710
+  [P2] step 1425 | L_VQA=0.0030 L_LM=1.8589
+  [P2] step 1450 | L_VQA=0.0070 L_LM=1.9918
+  [P2] step 1475 | L_VQA=0.0048 L_LM=1.8196
+  [P2] step 1500 | L_VQA=0.0028 L_LM=1.8649
+  [Eval] step=1500 | PPL=7.147 | R=0.8279
+  [P2] step 1525 | L_VQA=0.0080 L_LM=2.2012
+  [P2] step 1550 | L_VQA=0.0453 L_LM=1.9052
+  [P2] step 1575 | L_VQA=0.0395 L_LM=1.7481
+  [P2] step 1600 | L_VQA=0.0016 L_LM=2.0683
+  [P2] step 1625 | L_VQA=0.0638 L_LM=2.1606
+  [P2] step 1650 | L_VQA=0.0006 L_LM=2.0086
+  [P2] step 1675 | L_VQA=0.0083 L_LM=1.9531
+  [P2] step 1700 | L_VQA=0.0017 L_LM=2.2405
+  [P2] step 1725 | L_VQA=0.0141 L_LM=2.3424
+  [P2] step 1750 | L_VQA=0.0026 L_LM=2.1131
+  [P2] step 1775 | L_VQA=0.0036 L_LM=1.9691
+  [P2] step 1800 | L_VQA=0.1044 L_LM=1.7759
+  [Eval] step=1800 | PPL=6.926 | R=0.8022
+  [P2] step 1825 | L_VQA=0.0081 L_LM=1.8538
+  [P2] step 1850 | L_VQA=0.0020 L_LM=1.9658
+  [P2] step 1875 | L_VQA=0.0018 L_LM=1.7784
+  [P2] step 1900 | L_VQA=0.0031 L_LM=2.0441
+  [P2] step 1925 | L_VQA=0.0097 L_LM=1.7767
+  [P2] step 1950 | L_VQA=0.0140 L_LM=1.9611
+  [P2] step 1975 | L_VQA=0.0384 L_LM=1.8165
+  [P2] step 2000 | L_VQA=0.0022 L_LM=1.8376
+  [P2] step 2025 | L_VQA=0.0042 L_LM=1.7287
+  [P2] step 2050 | L_VQA=0.1173 L_LM=1.7660
+  [P2] step 2075 | L_VQA=0.0286 L_LM=1.8296
+  [P2] step 2100 | L_VQA=0.0139 L_LM=1.8433
+  [Eval] step=2100 | PPL=6.783 | R=0.7856
+  [P2] step 2125 | L_VQA=0.0142 L_LM=1.8576
+  [P2] step 2150 | L_VQA=0.0006 L_LM=1.8568
+  [P2] step 2175 | L_VQA=0.0005 L_LM=2.0444
+  [P2] step 2200 | L_VQA=0.0853 L_LM=1.7592
+  [P2] step 2225 | L_VQA=0.0143 L_LM=2.1733
+  [P2] step 2250 | L_VQA=0.0322 L_LM=1.7693
+  [P2] step 2275 | L_VQA=0.1546 L_LM=1.7178
+  [P2] step 2300 | L_VQA=0.0024 L_LM=2.0783
+  [P2] step 2325 | L_VQA=0.0260 L_LM=1.5550
+  [P2] step 2350 | L_VQA=0.0089 L_LM=2.0300
+  [P2] step 2375 | L_VQA=0.0161 L_LM=2.1260
+  [P2] step 2400 | L_VQA=0.0011 L_LM=2.0396
+  [Eval] step=2400 | PPL=6.655 | R=0.7709
+  [P2] step 2425 | L_VQA=0.3131 L_LM=2.0285
+  [P2] step 2450 | L_VQA=0.0067 L_LM=1.8460
+  [P2] step 2475 | L_VQA=0.0060 L_LM=1.7987
+  [P2] step 2500 | L_VQA=0.0013 L_LM=1.7889
+  [P2] step 2525 | L_VQA=0.0060 L_LM=1.7998
+  [P2] step 2550 | L_VQA=0.0014 L_LM=2.0225
+  [P2] step 2575 | L_VQA=0.0006 L_LM=1.9027
+  [P2] step 2600 | L_VQA=0.0013 L_LM=2.0015
+  [P2] step 2625 | L_VQA=0.0012 L_LM=1.6560
+  [P2] step 2650 | L_VQA=0.0007 L_LM=1.9397
+  [P2] step 2675 | L_VQA=0.0016 L_LM=1.7530
+  [P2] step 2700 | L_VQA=0.0931 L_LM=2.2439
+  [Eval] step=2700 | PPL=6.560 | R=0.7598
+  [P2] step 2725 | L_VQA=0.0018 L_LM=1.7313
+  [P2] step 2750 | L_VQA=0.0007 L_LM=1.8148
+  [P2] step 2775 | L_VQA=0.0024 L_LM=1.8482
+  [P2] step 2800 | L_VQA=0.0011 L_LM=1.4493
+  [P2] step 2825 | L_VQA=0.0012 L_LM=2.0361
+  [P2] step 2850 | L_VQA=0.0376 L_LM=2.0811
+  [P2] step 2875 | L_VQA=0.0007 L_LM=1.8699
+  [P2] step 2900 | L_VQA=0.0220 L_LM=1.9319
+  [P2] step 2925 | L_VQA=0.0009 L_LM=1.7354
+  [P2] step 2950 | L_VQA=0.0674 L_LM=1.6517
+  [P2] step 2975 | L_VQA=0.0147 L_LM=2.0465
+  [P2] step 3000 | L_VQA=0.0163 L_LM=1.8630
+  [Eval] step=3000 | PPL=6.462 | R=0.7485
+  [P2] step 3025 | L_VQA=0.0062 L_LM=1.8408
+  [P2] step 3050 | L_VQA=0.0529 L_LM=1.7861
+  [P2] step 3075 | L_VQA=0.0044 L_LM=1.9901
+  [P2] step 3100 | L_VQA=0.0003 L_LM=2.1442
+  [P2] step 3125 | L_VQA=0.0055 L_LM=1.9896
+Phase 2 checkpoint → weights/connector_ablation_lam0p05_p2.pt
+λ=0.05 | VQA acc=92.40% | R=0.7485
+
+--- λ ablation: λ=0.2 ---
+
+=== Phase 1: Connector Initialisation ===
+Connector params: 1660800 (0.4613% of LM)
+  [P1] step 50/312  loss=0.9850
+  [P1] step 100/312  loss=0.3937
+  [P1] step 150/312  loss=0.3608
+  [P1] step 200/312  loss=0.3479
+  [P1] step 250/312  loss=0.2752
+  [P1] step 300/312  loss=0.3641
+Epoch 1 | avg_loss=0.7697
+Connector saved → weights/connector_ablation_lam0.2_p1.pt
+
+=== Phase 2: SFT + Replay (λ=0.2) ===
+trainable params: 3,276,800 || all params: 365,097,920 || trainable%: 0.8975
+  [P2] step 25 | L_VQA=10.2830 L_LM=2.1479
+  [P2] step 50 | L_VQA=9.1281 L_LM=2.0334
+  [P2] step 75 | L_VQA=7.6625 L_LM=1.9371
+  [P2] step 100 | L_VQA=7.1026 L_LM=2.1684
+  [P2] step 125 | L_VQA=5.4312 L_LM=2.5845
+  [P2] step 150 | L_VQA=4.6789 L_LM=2.1648
+  [P2] step 175 | L_VQA=5.5879 L_LM=2.0723
+  [P2] step 200 | L_VQA=2.6790 L_LM=2.0501
+  [P2] step 225 | L_VQA=1.2580 L_LM=2.3610
+  [P2] step 250 | L_VQA=0.4962 L_LM=2.3025
+  [P2] step 275 | L_VQA=0.7345 L_LM=2.1332
+  [P2] step 300 | L_VQA=0.4771 L_LM=2.4716
+  [Eval] step=300 | PPL=8.808 | R=1.0202
+  [P2] step 325 | L_VQA=0.1867 L_LM=2.1114
+  [P2] step 350 | L_VQA=0.0810 L_LM=2.2156
+  [P2] step 375 | L_VQA=0.1400 L_LM=2.1695
+  [P2] step 400 | L_VQA=0.2202 L_LM=2.3948
+  [P2] step 425 | L_VQA=0.1500 L_LM=2.3704
+  [P2] step 450 | L_VQA=0.1403 L_LM=2.2627
+  [P2] step 475 | L_VQA=0.0379 L_LM=2.1436
+  [P2] step 500 | L_VQA=0.0625 L_LM=2.0176
+  [P2] step 525 | L_VQA=0.0413 L_LM=2.1355
+  [P2] step 550 | L_VQA=0.1624 L_LM=2.3086
+  [P2] step 575 | L_VQA=0.0405 L_LM=2.1542
+  [P2] step 600 | L_VQA=0.0329 L_LM=2.1336
+  [Eval] step=600 | PPL=8.360 | R=0.9683
+  [P2] step 625 | L_VQA=0.0513 L_LM=2.2424
+  [P2] step 650 | L_VQA=0.0580 L_LM=1.8746
+  [P2] step 675 | L_VQA=0.0139 L_LM=2.2866
+  [P2] step 700 | L_VQA=0.1308 L_LM=2.1034
+  [P2] step 725 | L_VQA=0.0535 L_LM=2.0061
+  [P2] step 750 | L_VQA=0.1309 L_LM=2.1290
+  [P2] step 775 | L_VQA=0.0577 L_LM=1.9779
+  [P2] step 800 | L_VQA=0.1211 L_LM=2.1156
+  [P2] step 825 | L_VQA=0.2322 L_LM=2.0586
+  [P2] step 850 | L_VQA=0.0886 L_LM=2.3335
+  [P2] step 875 | L_VQA=0.0050 L_LM=2.0050
+  [P2] step 900 | L_VQA=0.0110 L_LM=2.1722
+  [Eval] step=900 | PPL=7.308 | R=0.8465
+  [P2] step 925 | L_VQA=0.0325 L_LM=2.1023
+  [P2] step 950 | L_VQA=0.2631 L_LM=1.9730
+  [P2] step 975 | L_VQA=0.0281 L_LM=2.1568
+  [P2] step 1000 | L_VQA=0.1290 L_LM=1.9453
+  [P2] step 1025 | L_VQA=0.0059 L_LM=1.7984
+  [P2] step 1050 | L_VQA=0.0344 L_LM=2.2300
+  [P2] step 1075 | L_VQA=0.2367 L_LM=2.0935
+  [P2] step 1100 | L_VQA=0.0298 L_LM=1.9337
+  [P2] step 1125 | L_VQA=0.0392 L_LM=2.1725
+  [P2] step 1150 | L_VQA=0.1492 L_LM=2.3805
+  [P2] step 1175 | L_VQA=0.0150 L_LM=2.1762
+  [P2] step 1200 | L_VQA=0.1645 L_LM=1.7643
+  [Eval] step=1200 | PPL=6.784 | R=0.7857
+  [P2] step 1225 | L_VQA=0.0019 L_LM=1.9144
+  [P2] step 1250 | L_VQA=0.0089 L_LM=1.9080
+  [P2] step 1275 | L_VQA=0.0042 L_LM=2.1141
+  [P2] step 1300 | L_VQA=0.0351 L_LM=1.9732
+  [P2] step 1325 | L_VQA=0.0007 L_LM=1.8613
+  [P2] step 1350 | L_VQA=0.0092 L_LM=1.9209
+  [P2] step 1375 | L_VQA=0.0232 L_LM=1.7657
+  [P2] step 1400 | L_VQA=0.0446 L_LM=1.9559
+  [P2] step 1425 | L_VQA=0.0079 L_LM=1.7275
+  [P2] step 1450 | L_VQA=0.0736 L_LM=1.9533
+  [P2] step 1475 | L_VQA=0.1191 L_LM=1.9168
+  [P2] step 1500 | L_VQA=0.0690 L_LM=1.8015
+  [Eval] step=1500 | PPL=6.473 | R=0.7497
+  [P2] step 1525 | L_VQA=0.0038 L_LM=1.6986
+  [P2] step 1550 | L_VQA=0.0278 L_LM=1.7023
+  [P2] step 1575 | L_VQA=0.1191 L_LM=2.1591
+  [P2] step 1600 | L_VQA=0.0319 L_LM=1.9021
+  [P2] step 1625 | L_VQA=0.0592 L_LM=1.8320
+  [P2] step 1650 | L_VQA=0.0006 L_LM=1.9499
+  [P2] step 1675 | L_VQA=0.0291 L_LM=1.8758
+  [P2] step 1700 | L_VQA=0.0026 L_LM=1.9114
+  [P2] step 1725 | L_VQA=0.0080 L_LM=1.8256
+  [P2] step 1750 | L_VQA=0.0008 L_LM=1.9165
+  [P2] step 1775 | L_VQA=0.0014 L_LM=1.9565
+  [P2] step 1800 | L_VQA=0.0031 L_LM=2.0677
+  [Eval] step=1800 | PPL=6.246 | R=0.7234
+  [P2] step 1825 | L_VQA=0.0465 L_LM=1.7059
+  [P2] step 1850 | L_VQA=0.0016 L_LM=1.7261
+  [P2] step 1875 | L_VQA=0.0064 L_LM=1.6288
+  [P2] step 1900 | L_VQA=0.0138 L_LM=1.8234
+  [P2] step 1925 | L_VQA=0.0197 L_LM=1.8765
+  [P2] step 1950 | L_VQA=0.0031 L_LM=1.6432
+  [P2] step 1975 | L_VQA=0.0011 L_LM=1.8472
+  [P2] step 2000 | L_VQA=0.1209 L_LM=1.8344
+  [P2] step 2025 | L_VQA=0.0337 L_LM=1.8798
+  [P2] step 2050 | L_VQA=0.0015 L_LM=1.8049
+  [P2] step 2075 | L_VQA=0.0314 L_LM=1.7139
+  [P2] step 2100 | L_VQA=0.0787 L_LM=1.8312
+  [Eval] step=2100 | PPL=6.030 | R=0.6984
+  [P2] step 2125 | L_VQA=0.1315 L_LM=1.5918
+  [P2] step 2150 | L_VQA=0.0303 L_LM=1.8041
+  [P2] step 2175 | L_VQA=0.0071 L_LM=1.6643
+  [P2] step 2200 | L_VQA=0.0006 L_LM=1.8093
+  [P2] step 2225 | L_VQA=0.0735 L_LM=1.9477
+  [P2] step 2250 | L_VQA=0.0716 L_LM=1.7464
+  [P2] step 2275 | L_VQA=0.0249 L_LM=2.0639
+  [P2] step 2300 | L_VQA=0.0016 L_LM=1.8699
+  [P2] step 2325 | L_VQA=0.0080 L_LM=1.7938
+  [P2] step 2350 | L_VQA=0.0302 L_LM=1.9133
+  [P2] step 2375 | L_VQA=0.0473 L_LM=1.8268
+  [P2] step 2400 | L_VQA=0.0110 L_LM=1.6491
+  [Eval] step=2400 | PPL=5.772 | R=0.6685
+  [P2] step 2425 | L_VQA=0.0603 L_LM=1.8454
+  [P2] step 2450 | L_VQA=0.0202 L_LM=1.8229
+  [P2] step 2475 | L_VQA=0.0030 L_LM=2.0513
+  [P2] step 2500 | L_VQA=0.0053 L_LM=1.6161
+  [P2] step 2525 | L_VQA=0.0210 L_LM=1.4490
+  [P2] step 2550 | L_VQA=0.1331 L_LM=1.8403
+  [P2] step 2575 | L_VQA=0.0050 L_LM=1.6838
+  [P2] step 2600 | L_VQA=0.0016 L_LM=1.7585
+  [P2] step 2625 | L_VQA=0.0063 L_LM=1.6250
+  [P2] step 2650 | L_VQA=0.0052 L_LM=1.5578
+  [P2] step 2675 | L_VQA=0.0060 L_LM=1.6638
+  [P2] step 2700 | L_VQA=0.0057 L_LM=1.9254
+  [Eval] step=2700 | PPL=5.499 | R=0.6369
+  [P2] step 2725 | L_VQA=0.0063 L_LM=1.9109
+  [P2] step 2750 | L_VQA=0.0238 L_LM=1.9408
+  [P2] step 2775 | L_VQA=0.0005 L_LM=1.5772
+  [P2] step 2800 | L_VQA=0.0321 L_LM=1.6657
+  [P2] step 2825 | L_VQA=0.0003 L_LM=1.6451
+  [P2] step 2850 | L_VQA=0.0186 L_LM=1.6819
+  [P2] step 2875 | L_VQA=0.0706 L_LM=1.6224
+  [P2] step 2900 | L_VQA=0.0049 L_LM=1.8072
+  [P2] step 2925 | L_VQA=0.0227 L_LM=1.7595
+  [P2] step 2950 | L_VQA=0.0685 L_LM=1.4695
+  [P2] step 2975 | L_VQA=0.0010 L_LM=1.7097
+  [P2] step 3000 | L_VQA=0.0082 L_LM=1.5810
+  [Eval] step=3000 | PPL=5.186 | R=0.6007
+  [P2] step 3025 | L_VQA=0.0187 L_LM=1.5184
+  [P2] step 3050 | L_VQA=0.0170 L_LM=1.5523
+  [P2] step 3075 | L_VQA=0.0010 L_LM=1.7680
+  [P2] step 3100 | L_VQA=0.0020 L_LM=1.5154
+  [P2] step 3125 | L_VQA=0.0033 L_LM=1.6798
+Phase 2 checkpoint → weights/connector_ablation_lam0p2_p2.pt
+λ=0.2 | VQA acc=91.40% | R=0.6007
+
+--- λ ablation: λ=0.5 ---
+
+=== Phase 1: Connector Initialisation ===
+Connector params: 1660800 (0.4613% of LM)
+  [P1] step 50/312  loss=1.3981
+  [P1] step 100/312  loss=0.5672
+  [P1] step 150/312  loss=0.4104
+  [P1] step 200/312  loss=0.3992
+  [P1] step 250/312  loss=0.3958
+  [P1] step 300/312  loss=0.2896
+Epoch 1 | avg_loss=0.8468
+Connector saved → weights/connector_ablation_lam0.5_p1.pt
+
+=== Phase 2: SFT + Replay (λ=0.5) ===
+trainable params: 3,276,800 || all params: 365,097,920 || trainable%: 0.8975
+  [P2] step 25 | L_VQA=7.8967 L_LM=2.1143
+  [P2] step 50 | L_VQA=7.4287 L_LM=2.3539
+  [P2] step 75 | L_VQA=5.9560 L_LM=2.3026
+  [P2] step 100 | L_VQA=5.8690 L_LM=1.9650
+  [P2] step 125 | L_VQA=4.5486 L_LM=2.4736
+  [P2] step 150 | L_VQA=4.1322 L_LM=2.3510
+  [P2] step 175 | L_VQA=3.5466 L_LM=2.1442
+  [P2] step 200 | L_VQA=3.1210 L_LM=2.2653
+  [P2] step 225 | L_VQA=1.0668 L_LM=2.1898
+  [P2] step 250 | L_VQA=1.2728 L_LM=2.1957
+  [P2] step 275 | L_VQA=0.9282 L_LM=2.3115
+  [P2] step 300 | L_VQA=0.3111 L_LM=2.2630
+  [Eval] step=300 | PPL=8.623 | R=0.9988
+  [P2] step 325 | L_VQA=0.3122 L_LM=2.1698
+  [P2] step 350 | L_VQA=0.2108 L_LM=2.0192
+  [P2] step 375 | L_VQA=0.5269 L_LM=2.2046
+  [P2] step 400 | L_VQA=0.0753 L_LM=2.1466
+  [P2] step 425 | L_VQA=0.2706 L_LM=2.0514
+  [P2] step 450 | L_VQA=0.0274 L_LM=2.1345
+  [P2] step 475 | L_VQA=0.0433 L_LM=2.2007
+  [P2] step 500 | L_VQA=0.0630 L_LM=2.2854
+  [P2] step 525 | L_VQA=0.0136 L_LM=1.9930
+  [P2] step 550 | L_VQA=0.0053 L_LM=1.9916
+  [P2] step 575 | L_VQA=0.0875 L_LM=2.1443
+  [P2] step 600 | L_VQA=0.0157 L_LM=2.1950
+  [Eval] step=600 | PPL=7.920 | R=0.9174
+  [P2] step 625 | L_VQA=0.0350 L_LM=2.1330
+  [P2] step 650 | L_VQA=0.0022 L_LM=1.9701
+  [P2] step 675 | L_VQA=0.0682 L_LM=2.2841
+  [P2] step 700 | L_VQA=0.0325 L_LM=2.0607
+  [P2] step 725 | L_VQA=0.1513 L_LM=1.8380
+  [P2] step 750 | L_VQA=0.0067 L_LM=2.0593
+  [P2] step 775 | L_VQA=0.0310 L_LM=1.7655
+  [P2] step 800 | L_VQA=0.0423 L_LM=1.9153
+  [P2] step 825 | L_VQA=0.1355 L_LM=1.9449
+  [P2] step 850 | L_VQA=0.0303 L_LM=2.0603
+  [P2] step 875 | L_VQA=0.0183 L_LM=1.8660
+  [P2] step 900 | L_VQA=0.1179 L_LM=1.9492
+  [Eval] step=900 | PPL=6.869 | R=0.7956
+  [P2] step 925 | L_VQA=0.0232 L_LM=1.6704
+  [P2] step 950 | L_VQA=0.0399 L_LM=1.8891
+  [P2] step 975 | L_VQA=0.0434 L_LM=1.6771
+  [P2] step 1000 | L_VQA=0.1325 L_LM=1.6964
+  [P2] step 1025 | L_VQA=0.0614 L_LM=1.8673
+  [P2] step 1050 | L_VQA=0.0175 L_LM=1.9485
+  [P2] step 1075 | L_VQA=0.0183 L_LM=2.1381
+  [P2] step 1100 | L_VQA=0.0061 L_LM=2.0264
+  [P2] step 1125 | L_VQA=0.0167 L_LM=1.8042
+  [P2] step 1150 | L_VQA=0.0138 L_LM=1.7335
+  [P2] step 1175 | L_VQA=0.0013 L_LM=1.9146
+  [P2] step 1200 | L_VQA=0.0057 L_LM=1.6550
+  [Eval] step=1200 | PPL=6.348 | R=0.7353
+  [P2] step 1225 | L_VQA=0.0040 L_LM=1.6021
+  [P2] step 1250 | L_VQA=0.1821 L_LM=1.8705
+  [P2] step 1275 | L_VQA=0.0675 L_LM=1.8119
+  [P2] step 1300 | L_VQA=0.3285 L_LM=1.7968
+  [P2] step 1325 | L_VQA=0.1466 L_LM=2.1043
+  [P2] step 1350 | L_VQA=0.0320 L_LM=1.9653
+  [P2] step 1375 | L_VQA=0.0022 L_LM=1.8978
+  [P2] step 1400 | L_VQA=0.0097 L_LM=1.6797
+  [P2] step 1425 | L_VQA=0.0630 L_LM=1.6265
+  [P2] step 1450 | L_VQA=0.0188 L_LM=1.6838
+  [P2] step 1475 | L_VQA=0.0071 L_LM=1.7192
+  [P2] step 1500 | L_VQA=0.0012 L_LM=1.6526
+  [Eval] step=1500 | PPL=5.933 | R=0.6872
+  [P2] step 1525 | L_VQA=0.0161 L_LM=1.6095
+  [P2] step 1550 | L_VQA=0.0342 L_LM=1.8132
+  [P2] step 1575 | L_VQA=0.0243 L_LM=1.6620
+  [P2] step 1600 | L_VQA=0.1434 L_LM=1.8864
+  [P2] step 1625 | L_VQA=0.0096 L_LM=1.7845
+  [P2] step 1650 | L_VQA=0.0268 L_LM=1.5831
+  [P2] step 1675 | L_VQA=0.1216 L_LM=2.0712
+  [P2] step 1700 | L_VQA=0.0251 L_LM=1.7353
+  [P2] step 1725 | L_VQA=0.0046 L_LM=1.7910
+  [P2] step 1750 | L_VQA=0.0101 L_LM=1.7122
+  [P2] step 1775 | L_VQA=0.0111 L_LM=1.6196
+  [P2] step 1800 | L_VQA=0.0507 L_LM=1.8868
+  [Eval] step=1800 | PPL=5.467 | R=0.6332
+  [P2] step 1825 | L_VQA=0.1365 L_LM=1.7143
+  [P2] step 1850 | L_VQA=0.1615 L_LM=1.5346
+  [P2] step 1875 | L_VQA=0.0861 L_LM=1.6694
+  [P2] step 1900 | L_VQA=0.2388 L_LM=1.6746
+  [P2] step 1925 | L_VQA=0.0654 L_LM=1.6017
+  [P2] step 1950 | L_VQA=0.0658 L_LM=1.7160
+  [P2] step 1975 | L_VQA=0.0212 L_LM=1.7526
+  [P2] step 2000 | L_VQA=0.0062 L_LM=1.6858
+  [P2] step 2025 | L_VQA=0.0025 L_LM=1.7159
+  [P2] step 2050 | L_VQA=0.0730 L_LM=1.7473
+  [P2] step 2075 | L_VQA=0.0139 L_LM=1.7540
+  [P2] step 2100 | L_VQA=0.0782 L_LM=1.4953
+  [Eval] step=2100 | PPL=4.859 | R=0.5628
+  [P2] step 2125 | L_VQA=0.0609 L_LM=1.7333
+  [P2] step 2150 | L_VQA=0.0037 L_LM=1.5785
+  [P2] step 2175 | L_VQA=0.0013 L_LM=1.3938
+  [P2] step 2200 | L_VQA=0.0135 L_LM=1.5540
+  [P2] step 2225 | L_VQA=0.0006 L_LM=1.5248
+  [P2] step 2250 | L_VQA=0.0135 L_LM=1.3217
+  [P2] step 2275 | L_VQA=0.0025 L_LM=1.6164
+  [P2] step 2300 | L_VQA=0.0122 L_LM=1.5074
+  [P2] step 2325 | L_VQA=0.0003 L_LM=1.4587
+  [P2] step 2350 | L_VQA=0.0369 L_LM=1.4953
+  [P2] step 2375 | L_VQA=0.1623 L_LM=1.3881
+  [P2] step 2400 | L_VQA=0.1717 L_LM=1.3596
+  [Eval] step=2400 | PPL=4.172 | R=0.4832
+  [P2] step 2425 | L_VQA=0.0083 L_LM=1.4155
+  [P2] step 2450 | L_VQA=0.0033 L_LM=1.3546
+  [P2] step 2475 | L_VQA=0.1211 L_LM=1.5004
+  [P2] step 2500 | L_VQA=0.0006 L_LM=1.3703
+  [P2] step 2525 | L_VQA=0.0049 L_LM=1.4637
+  [P2] step 2550 | L_VQA=0.0070 L_LM=1.4945
+  [P2] step 2575 | L_VQA=0.0455 L_LM=1.3821
+  [P2] step 2600 | L_VQA=0.0017 L_LM=1.4004
+  [P2] step 2625 | L_VQA=0.0011 L_LM=1.3855
+  [P2] step 2650 | L_VQA=0.0116 L_LM=1.5490
+  [P2] step 2675 | L_VQA=0.0123 L_LM=1.0604
+  [P2] step 2700 | L_VQA=0.0033 L_LM=1.1786
+  [Eval] step=2700 | PPL=3.354 | R=0.3885
+  [P2] step 2725 | L_VQA=0.0862 L_LM=1.1816
+  [P2] step 2750 | L_VQA=0.0412 L_LM=1.3142
+  [P2] step 2775 | L_VQA=0.0064 L_LM=1.2014
+  [P2] step 2800 | L_VQA=0.0013 L_LM=1.1376
+  [P2] step 2825 | L_VQA=0.0007 L_LM=1.2613
+  [P2] step 2850 | L_VQA=0.0016 L_LM=1.3774
+  [P2] step 2875 | L_VQA=0.0097 L_LM=0.9969
+  [P2] step 2900 | L_VQA=0.0023 L_LM=1.2523
+  [P2] step 2925 | L_VQA=0.0015 L_LM=1.1581
+  [P2] step 2950 | L_VQA=0.0041 L_LM=1.2677
+  [P2] step 2975 | L_VQA=0.0081 L_LM=1.0757
+  [P2] step 3000 | L_VQA=0.1332 L_LM=1.0945
+  [Eval] step=3000 | PPL=2.593 | R=0.3004
+  [P2] step 3025 | L_VQA=0.1194 L_LM=0.9172
+  [P2] step 3050 | L_VQA=0.0058 L_LM=0.9811
+  [P2] step 3075 | L_VQA=0.0379 L_LM=0.9692
+  [P2] step 3100 | L_VQA=0.0033 L_LM=1.0181
+  [P2] step 3125 | L_VQA=0.0005 L_LM=0.9773
+Phase 2 checkpoint → weights/connector_ablation_lam0p5_p2.pt
+λ=0.5 | VQA acc=95.40% | R=0.3004
+
+λ ablation table:
+     λ  VQA acc (%)        R
+  0.00        97.80   1.1284
+  0.05        92.40   0.7485
+  0.20        91.40   0.6007
+  0.50        95.40   0.3004
+Saved → logs_ablation_lambda\hyperparams.json
+Saved → logs_ablation_lambda\checks.json
+Saved → logs_ablation_lambda\training_history.json
+Saved → logs_ablation_lambda\generations.jsonl
+Part A Complete
+
+
+(base) PS G:\Rabia-Salman\DVLM_PA3> python run_part_a.py --device cuda --ablation scale         
+Device: cuda
+MLPConnector OK | params=1,660,800 (0.461% of 360M)
+Loading CLIP...
+Loading SmolLM2-360M...
+`torch_dtype` is deprecated! Use `dtype` instead!
+SmolLM2 loaded | d_LM=960 | vocab=49152
+PPL0 (baseline) = 8.634
+Phase 0 MG = 1.2606
+
+=== Phase 1: Connector Initialisation ===
+Connector params: 1660800 (0.4613% of LM)
+  [P1] step 50/312  loss=0.4842
+  [P1] step 100/312  loss=0.3337
+  [P1] step 150/312  loss=0.2461
+  [P1] step 200/312  loss=0.1971
+  [P1] step 250/312  loss=0.2629
+  [P1] step 300/312  loss=0.2368
+Epoch 1 | avg_loss=0.5756
+Connector saved → weights/connector_phaseA1.pt
+r_norm = 6.3458 (target: [0.3, 3.0])
+  → Rescaled connector by 0.4728
+  → r_norm after rescale = 3.0000
+Phase 1 MG = 1.2873
+
+Phase 1 caption samples (greedy):
+  [0] Here is a picture of a airplane.This image is of an airplane.```
+
+In this
+  [1] Here is a picture of a airplane.This image is of an airplane.```
+
+In this
+  [2] a airplane is visible in this photo.
+#### 1960
+Can you tell me
+  [3] Here is a picture of a airplane.This image is of an airplane.```
+```
+Air
+  [4] Here is a picture of a airplane.```
+```
+Airplane
+```
+```
+Air
+
+=== Phase 2: SFT + Replay (λ=0.2) ===
+trainable params: 3,276,800 || all params: 365,097,920 || trainable%: 0.8975
+  [P2] step 25 | L_VQA=6.0498 L_LM=2.0160
+  [P2] step 50 | L_VQA=6.3628 L_LM=2.5360
+  [P2] step 75 | L_VQA=4.8631 L_LM=2.0841
+  [P2] step 100 | L_VQA=3.0992 L_LM=2.2451
+  [P2] step 125 | L_VQA=3.6376 L_LM=2.1834
+  [P2] step 150 | L_VQA=2.4262 L_LM=2.2631
+  [P2] step 175 | L_VQA=1.4403 L_LM=1.9551
+  [P2] step 200 | L_VQA=0.7096 L_LM=2.0085
+  [P2] step 225 | L_VQA=0.2184 L_LM=2.1585
+  [P2] step 250 | L_VQA=0.2743 L_LM=2.1188
+  [P2] step 275 | L_VQA=0.1090 L_LM=2.0899
+  [P2] step 300 | L_VQA=0.0349 L_LM=1.8640
+  [Eval] step=300 | PPL=8.655 | R=1.0024
+  [P2] step 325 | L_VQA=0.1068 L_LM=1.9051
+  [P2] step 350 | L_VQA=0.1248 L_LM=2.1844
+  [P2] step 375 | L_VQA=0.0150 L_LM=2.1928
+  [P2] step 400 | L_VQA=0.2083 L_LM=2.2095
+  [P2] step 425 | L_VQA=0.0313 L_LM=2.2395
+  [P2] step 450 | L_VQA=0.0187 L_LM=2.2342
+  [P2] step 475 | L_VQA=0.0184 L_LM=2.3632
+  [P2] step 500 | L_VQA=0.0059 L_LM=1.9777
+  [P2] step 525 | L_VQA=0.0068 L_LM=1.9652
+  [P2] step 550 | L_VQA=0.0180 L_LM=1.8906
+  [P2] step 575 | L_VQA=0.0854 L_LM=2.4021
+  [P2] step 600 | L_VQA=0.0032 L_LM=1.8825
+  [Eval] step=600 | PPL=7.967 | R=0.9228
+  [P2] step 625 | L_VQA=0.0083 L_LM=1.9234
+  [P2] step 650 | L_VQA=0.0070 L_LM=1.8996
+  [P2] step 675 | L_VQA=0.0509 L_LM=2.4302
+  [P2] step 700 | L_VQA=0.0265 L_LM=2.4129
+  [P2] step 725 | L_VQA=0.1010 L_LM=2.2474
+  [P2] step 750 | L_VQA=0.0183 L_LM=2.0410
+  [P2] step 775 | L_VQA=0.0499 L_LM=2.1788
+  [P2] step 800 | L_VQA=0.0015 L_LM=1.9370
+  [P2] step 825 | L_VQA=0.0325 L_LM=1.9410
+  [P2] step 850 | L_VQA=0.0900 L_LM=1.8639
+  [P2] step 875 | L_VQA=0.0024 L_LM=1.9466
+  [P2] step 900 | L_VQA=0.0584 L_LM=1.9655
+  [Eval] step=900 | PPL=6.942 | R=0.8040
+  [P2] step 925 | L_VQA=0.0198 L_LM=1.8841
+  [P2] step 950 | L_VQA=0.0050 L_LM=1.9395
+  [P2] step 975 | L_VQA=0.0289 L_LM=2.1164
+  [P2] step 1000 | L_VQA=0.1404 L_LM=1.7847
+  [P2] step 1025 | L_VQA=0.3127 L_LM=1.9908
+  [P2] step 1050 | L_VQA=0.0078 L_LM=1.7109
+  [P2] step 1075 | L_VQA=0.0235 L_LM=1.9745
+  [P2] step 1100 | L_VQA=0.0082 L_LM=1.8201
+  [P2] step 1125 | L_VQA=0.0187 L_LM=1.8615
+  [P2] step 1150 | L_VQA=0.0076 L_LM=1.8145
+  [P2] step 1175 | L_VQA=0.0063 L_LM=1.9577
+  [P2] step 1200 | L_VQA=0.0010 L_LM=1.8986
+  [Eval] step=1200 | PPL=6.531 | R=0.7565
+  [P2] step 1225 | L_VQA=0.0068 L_LM=1.9525
+  [P2] step 1250 | L_VQA=0.1262 L_LM=1.7681
+  [P2] step 1275 | L_VQA=0.0102 L_LM=1.8683
+  [P2] step 1300 | L_VQA=0.1161 L_LM=1.8820
+  [P2] step 1325 | L_VQA=0.0010 L_LM=1.9251
+  [P2] step 1350 | L_VQA=0.0203 L_LM=1.9753
+  [P2] step 1375 | L_VQA=0.0935 L_LM=2.1982
+  [P2] step 1400 | L_VQA=0.0188 L_LM=1.6557
+  [P2] step 1425 | L_VQA=0.0123 L_LM=1.8617
+  [P2] step 1450 | L_VQA=0.0039 L_LM=1.9214
+  [P2] step 1475 | L_VQA=0.0023 L_LM=1.6384
+  [P2] step 1500 | L_VQA=0.0487 L_LM=1.9269
+  [Eval] step=1500 | PPL=6.219 | R=0.7203
+  [P2] step 1525 | L_VQA=0.0661 L_LM=1.7492
+  [P2] step 1550 | L_VQA=0.0014 L_LM=1.8767
+  [P2] step 1575 | L_VQA=0.0020 L_LM=1.6579
+  [P2] step 1600 | L_VQA=0.0712 L_LM=1.6570
+  [P2] step 1625 | L_VQA=0.0231 L_LM=1.6958
+  [P2] step 1650 | L_VQA=0.2625 L_LM=1.8469
+  [P2] step 1675 | L_VQA=0.0302 L_LM=1.8238
+  [P2] step 1700 | L_VQA=0.1278 L_LM=1.7129
+  [P2] step 1725 | L_VQA=0.0327 L_LM=1.6677
+  [P2] step 1750 | L_VQA=0.0033 L_LM=1.8750
+  [P2] step 1775 | L_VQA=0.0018 L_LM=1.9307
+  [P2] step 1800 | L_VQA=0.1096 L_LM=1.8712
+  [Eval] step=1800 | PPL=5.919 | R=0.6856
+  [P2] step 1825 | L_VQA=0.0010 L_LM=1.7504
+  [P2] step 1850 | L_VQA=0.0005 L_LM=1.5912
+  [P2] step 1875 | L_VQA=0.0121 L_LM=1.7758
+  [P2] step 1900 | L_VQA=0.0311 L_LM=1.5421
+  [P2] step 1925 | L_VQA=0.0096 L_LM=1.7840
+  [P2] step 1950 | L_VQA=0.0060 L_LM=1.6458
+  [P2] step 1975 | L_VQA=0.0218 L_LM=1.6434
+  [P2] step 2000 | L_VQA=0.0007 L_LM=1.4407
+  [P2] step 2025 | L_VQA=0.0008 L_LM=2.0404
+  [P2] step 2050 | L_VQA=0.0003 L_LM=1.9329
+  [P2] step 2075 | L_VQA=0.0005 L_LM=1.9616
+  [P2] step 2100 | L_VQA=0.0010 L_LM=1.8804
+  [Eval] step=2100 | PPL=5.578 | R=0.6461
+  [P2] step 2125 | L_VQA=0.0205 L_LM=1.6943
+  [P2] step 2150 | L_VQA=0.0065 L_LM=1.5863
+  [P2] step 2175 | L_VQA=0.1269 L_LM=1.5338
+  [P2] step 2200 | L_VQA=0.0009 L_LM=1.8659
+  [P2] step 2225 | L_VQA=0.0015 L_LM=1.8020
+  [P2] step 2250 | L_VQA=0.0013 L_LM=1.6771
+  [P2] step 2275 | L_VQA=0.1604 L_LM=1.4947
+  [P2] step 2300 | L_VQA=0.1133 L_LM=1.7858
+  [P2] step 2325 | L_VQA=0.0085 L_LM=1.5187
+  [P2] step 2350 | L_VQA=0.0015 L_LM=1.7392
+  [P2] step 2375 | L_VQA=0.0125 L_LM=1.7024
+  [P2] step 2400 | L_VQA=0.0065 L_LM=1.7396
+  [Eval] step=2400 | PPL=5.170 | R=0.5988
+  [P2] step 2425 | L_VQA=0.0017 L_LM=1.6525
+  [P2] step 2450 | L_VQA=0.0062 L_LM=1.7353
+  [P2] step 2475 | L_VQA=0.0006 L_LM=1.5486
+  [P2] step 2500 | L_VQA=0.0011 L_LM=1.6605
+  [P2] step 2525 | L_VQA=0.0026 L_LM=1.7214
+  [P2] step 2550 | L_VQA=0.0082 L_LM=1.7713
+  [P2] step 2575 | L_VQA=0.0164 L_LM=1.3535
+  [P2] step 2600 | L_VQA=0.0042 L_LM=1.5044
+  [P2] step 2625 | L_VQA=0.0004 L_LM=1.6139
+  [P2] step 2650 | L_VQA=0.0154 L_LM=1.5727
+  [P2] step 2675 | L_VQA=0.0039 L_LM=1.2713
+  [P2] step 2700 | L_VQA=0.0010 L_LM=1.6805
+  [Eval] step=2700 | PPL=4.744 | R=0.5495
+  [P2] step 2725 | L_VQA=0.0177 L_LM=1.7120
+  [P2] step 2750 | L_VQA=0.0038 L_LM=1.6447
+  [P2] step 2775 | L_VQA=0.0176 L_LM=1.3281
+  [P2] step 2800 | L_VQA=0.0031 L_LM=1.5669
+  [P2] step 2825 | L_VQA=0.0034 L_LM=1.8736
+  [P2] step 2850 | L_VQA=0.0582 L_LM=1.4129
+  [P2] step 2875 | L_VQA=0.0017 L_LM=1.7173
+  [P2] step 2900 | L_VQA=0.0023 L_LM=1.4857
+  [P2] step 2925 | L_VQA=0.0005 L_LM=1.6546
+  [P2] step 2950 | L_VQA=0.0025 L_LM=1.6049
+  [P2] step 2975 | L_VQA=0.0025 L_LM=1.4246
+  [P2] step 3000 | L_VQA=0.0060 L_LM=1.4920
+  [Eval] step=3000 | PPL=4.203 | R=0.4868
+  [P2] step 3025 | L_VQA=0.0004 L_LM=1.5388
+  [P2] step 3050 | L_VQA=0.0858 L_LM=1.4342
+  [P2] step 3075 | L_VQA=0.0496 L_LM=1.5163
+  [P2] step 3100 | L_VQA=0.0039 L_LM=1.5066
+  [P2] step 3125 | L_VQA=0.0149 L_LM=1.1944
+Phase 2 checkpoint → weights/connector_phaseA2.pt
+Phase 2 MG = 1.2954
+
+=== Phase 3: VQA Alignment (λ=0) ===
+Trainable params: 0.8975%
+  [P3] step 0 | L_VQA=0.0017
+  [P3] step 50 | L_VQA=0.0028
+  [P3] step 100 | L_VQA=0.0154
+  [P3] step 150 | L_VQA=0.0004
+  [P3] step 200 | L_VQA=0.0021
+  [P3] step 250 | L_VQA=0.0006
+  [P3] step 300 | L_VQA=0.0006
+  [P3] step 350 | L_VQA=0.0013
+  [P3] step 400 | L_VQA=0.0181
+  [P3] step 450 | L_VQA=0.0012
+  [P3] step 500 | L_VQA=0.0030
+  [P3] step 550 | L_VQA=0.0024
+  [P3] step 600 | L_VQA=0.0004
+  [P3] step 650 | L_VQA=0.0779
+  [P3] step 700 | L_VQA=0.0013
+  [P3] step 750 | L_VQA=0.0174
+  [P3] step 800 | L_VQA=0.0001
+  [P3] step 850 | L_VQA=0.0021
+  [P3] step 900 | L_VQA=0.0047
+  [P3] step 950 | L_VQA=0.0022
+  [P3] step 1000 | L_VQA=0.0015
+  [P3] step 1050 | L_VQA=0.0499
+  [P3] step 1100 | L_VQA=0.0418
+  [P3] step 1150 | L_VQA=0.0023
+  [P3] step 1200 | L_VQA=0.0006
+  [P3] step 1250 | L_VQA=0.0028
+  [P3] step 1300 | L_VQA=0.1605
+  [P3] step 1350 | L_VQA=0.1027
+  [P3] step 1400 | L_VQA=0.0110
+  [P3] step 1450 | L_VQA=0.0111
+  [P3] step 1500 | L_VQA=0.0179
+  [P3] step 1550 | L_VQA=0.0043
+  [P3] step 1600 | L_VQA=0.0003
+  [P3] step 1650 | L_VQA=0.0002
+  [P3] step 1700 | L_VQA=0.0028
+  [P3] step 1750 | L_VQA=0.0017
+  [P3] step 1800 | L_VQA=0.0440
+  [P3] step 1850 | L_VQA=0.0919
+  [P3] step 1900 | L_VQA=0.0002
+  [P3] step 1950 | L_VQA=0.0580
+  [P3] step 2000 | L_VQA=0.0203
+  [P3] step 2050 | L_VQA=0.0001
+  [P3] step 2100 | L_VQA=0.0005
+  [P3] step 2150 | L_VQA=0.0008
+  [P3] step 2200 | L_VQA=0.0023
+  [P3] step 2250 | L_VQA=0.0028
+  [P3] step 2300 | L_VQA=0.0018
+  [P3] step 2350 | L_VQA=0.0006
+  [P3] step 2400 | L_VQA=0.0121
+  [P3] step 2450 | L_VQA=0.0050
+  [P3] step 2500 | L_VQA=0.0009
+  [P3] step 2550 | L_VQA=0.0848
+  [P3] step 2600 | L_VQA=0.0005
+  [P3] step 2650 | L_VQA=0.0021
+  [P3] step 2700 | L_VQA=0.0001
+  [P3] step 2750 | L_VQA=0.0004
+  [P3] step 2800 | L_VQA=0.0007
+  [P3] step 2850 | L_VQA=0.0014
+  [P3] step 2900 | L_VQA=0.1157
+  [P3] step 2950 | L_VQA=0.0006
+  [P3] step 3000 | L_VQA=0.1714
+  [P3] step 3050 | L_VQA=0.0755
+  [P3] step 3100 | L_VQA=0.0002
+Epoch 1 | PPL=5.632 | R=0.6524
+Phase 3 checkpoint → weights/connector_phaseA3.pt
+Phase 3 MG = 1.2922
+
+=== Final Evaluation ===
+VQA overall accuracy: 95.26%
+Per-template: {'recognition': '89.5%', 'binary': '100.0%', 'abstraction': '89.7%', 'attribute': '97.8%', 'category': '99.4%'}
+Per-class: {'airplane': '79.7%', 'automobile': '99.3%', 'bird': '93.9%', 'cat': '94.4%', 'deer': '98.4%', 'dog': '98.2%', 'frog': '99.4%', 'horse': '95.1%', 'ship': '96.2%', 'truck': '98.0%'}
+Majority baseline: 36.00%
+Text-only baseline: 60.00%
+
+=== Qualitative Examples ===
+
+--- CORRECT (easy) ---
+  Class: airplane | Skill: recognition
+  Q: What object is shown?
+  GT: airplane  |  Pred: airplane  ✓
+  Top-5 tokens: ['air', 'flight', 'plane', 'Air', 'f']
+  Class: airplane | Skill: binary
+  Q: Is there a airplane in this image?
+  GT: yes  |  Pred: yes  ✓
+  Top-5 tokens: ['yes', 'Yes', 'ye', ' yes', 'no']
+
+--- CORRECT (hard) ---
+  Class: airplane | Skill: attribute
+  Q: Can this fly?
+  GT: yes  |  Pred: yes  ✓
+  Top-5 tokens: ['yes', 'Yes', 'no', 'ye', ' Yes']
+  Class: airplane | Skill: category
+  Q: Is this an animal?
+  GT: no  |  Pred: no  ✓
+  Top-5 tokens: ['no', 'yes', 'No', 'NO', 'not']
+
+--- FAILURE ---
+  Class: airplane | Skill: abstraction
+  Q: Is this a vehicle or a living thing?
+  GT: vehicle  |  Pred: living thing  ✗
+  Top-5 tokens: ['living', 'vehicle', 'air', 'car', 'a']
+  Class: airplane | Skill: abstraction
+  Q: Is this a vehicle or a living thing?
+  GT: vehicle  |  Pred: living thing  ✗
+  Top-5 tokens: ['living', 'vehicle', 'air', 'car', 'a']
+Training curves → plots/training_curves.png
+
+=== Modality Gap Summary ===
+
+=== MG Change Across Phases ===
+  phase0: MG=1.2606 | within_v=0.9228 | cross_match=-0.0085
+  phase1: MG=1.2873 | within_v=0.9959 | cross_match=-0.0056
+  phase2: MG=1.2954 | within_v=0.9813 | cross_match=-0.0231
+  phase3: MG=1.2922 | within_v=0.9575 | cross_match=-0.0308
+Peak VRAM: 6.97 GB
+Total time: 108.18 min
+Saved → logs_ablation_scale\hyperparams.json
+Saved → logs_ablation_scale\checks.json
+Saved → logs_ablation_scale\training_history.json
+Saved → logs_ablation_scale\generations.jsonl
+
+Part A complete.
+
+cross_matched = mean cosine similarity between each image's visual tokens and its own question (the diagonal of the 200×200 cross-modal similarity matrix). It measures how well the connector aligns image i with question i.
+
+Your values are expected — here's why each one is fine:
+
+Metric	Your values	Why expected
+MG ≈ 1.28–1.30	Stable, slight increase	Visual and text embeddings live in opposite hemispheres on the unit sphere — typical for untrained connectors, not yet bridged
+within_visual ≈ 0.92–1.0	High	CLIP patch tokens from different images cluster tightly together — visual tokens are similar to each other regardless of content
+cross_matched ≈ −0.01 to −0.03	Slightly negative, drifting down	This is the one worth noting
+The negative and slowly decreasing cross_matched means the connector is not learning to align image i with question i — they're actually becoming less similar over training. This is expected in Part A because:
+
+The connector was never trained with a contrastive/alignment objective — Phase 1 trains on caption prediction loss, Phase 2/3 on VQA loss. Neither explicitly pulls the visual embedding toward its paired question embedding.
+The connector is just projecting CLIP features into LM embedding space for the LM to read, not to be close to text in cosine space.
+So cross_matched ≈ −0.03 is not a failure — it simply confirms the model is doing embedding projection for a causal LM, not CLIP-style contrastive alignment. You'd only expect a positive cross_matched if you added an InfoNCE/contrastive loss term.
+
+
+(base) PS G:\Rabia-Salman\DVLM_PA3> python run_part_a.py --device cuda --ablation rank  
+Device: cuda
+MLPConnector OK | params=1,660,800 (0.461% of 360M)
+Loading CLIP...
+Loading SmolLM2-360M...
+`torch_dtype` is deprecated! Use `dtype` instead!
+SmolLM2 loaded | d_LM=960 | vocab=49152
+PPL0 (baseline) = 8.634
+Phase 0 MG = 1.2387
+
+=== Phase 1: Connector Initialisation ===
+Connector params: 1660800 (0.4613% of LM)
+  [P1] step 50/312  loss=0.7226
+  [P1] step 100/312  loss=0.3809
+  [P1] step 150/312  loss=0.2387
+  [P1] step 200/312  loss=0.2585
+  [P1] step 250/312  loss=0.2442
+  [P1] step 300/312  loss=0.2194
+Epoch 1 | avg_loss=0.6114
+Connector saved → weights/connector_phaseA1.pt
+r_norm = 7.0441 (target: [0.3, 3.0])
+  → Rescaled connector by 0.4259
+  → r_norm after rescale = 3.0000
+Phase 1 MG = 1.3190
+
+Phase 1 caption samples (greedy):
+  [0] A airplane is visible in this photo.The airplane is a commercial airliner.A commercial airliner
+  [1] A airplane is visible in this photo.The airplane is a commercial airliner.A commercial airliner
+  [2] A airplane is visible in this photo.A photo of a plane is shown.A photo of a
+  [3] A airplane is visible in this photo.A airplane is visible in this photo.The airplane is flying
+  [4] A airplane is visible in this photo.A photo of a plane is shown.A photo of a
+
+--- Rank ablation: r=2 ---
+
+=== Phase 1: Connector Initialisation ===
+Connector params: 1660800 (0.4613% of LM)
+  [P1] step 50/312  loss=0.9692
+  [P1] step 100/312  loss=0.3626
+  [P1] step 150/312  loss=0.3163
+  [P1] step 200/312  loss=0.2689
+  [P1] step 250/312  loss=0.2984
+  [P1] step 300/312  loss=0.2589
+Epoch 1 | avg_loss=0.6726
+Connector saved → weights/connector_ablation_r2_p1.pt
+
+=== Phase 2: SFT + Replay (λ=0.2) ===
+C:\Users\salma\anaconda3\Lib\site-packages\peft\mapping_func.py:72: UserWarning: You are trying to modify a model with PEFT for a second time. If you want to reload the model with a different config, make sure to call `.unload()` before.
+  warnings.warn(
+C:\Users\salma\anaconda3\Lib\site-packages\peft\tuners\tuners_utils.py:282: UserWarning: Already found a `peft_config` attribute in the model. This will lead to having multiple adapters in the model. Make sure to know what you are doing!
+  warnings.warn(
+trainable params: 3,276,800 || all params: 365,097,920 || trainable%: 0.8975
+  [P2] step 25 | L_VQA=13.7734 L_LM=2.1181
+  [P2] step 50 | L_VQA=10.6488 L_LM=2.0949
+  [P2] step 75 | L_VQA=9.3925 L_LM=2.4994
+  [P2] step 100 | L_VQA=8.4617 L_LM=2.0995
+  [P2] step 125 | L_VQA=7.4292 L_LM=2.0902
+  [P2] step 150 | L_VQA=5.6137 L_LM=2.4415
+  [P2] step 175 | L_VQA=4.6923 L_LM=2.2933
+  [P2] step 200 | L_VQA=3.2734 L_LM=2.1053
+  [P2] step 225 | L_VQA=2.1174 L_LM=1.9566
+  [P2] step 250 | L_VQA=0.9353 L_LM=2.3837
+  [P2] step 275 | L_VQA=0.4429 L_LM=1.8832
+  [P2] step 300 | L_VQA=0.4713 L_LM=2.1845
+  [Eval] step=300 | PPL=8.700 | R=1.0077
+  [P2] step 325 | L_VQA=0.1682 L_LM=2.2815
+  [P2] step 350 | L_VQA=0.1046 L_LM=2.0538
+  [P2] step 375 | L_VQA=0.0401 L_LM=2.2059
+  [P2] step 400 | L_VQA=0.0288 L_LM=2.2825
+  [P2] step 425 | L_VQA=0.0284 L_LM=2.0922
+  [P2] step 450 | L_VQA=0.0555 L_LM=2.0685
+  [P2] step 475 | L_VQA=0.0300 L_LM=2.1028
+  [P2] step 500 | L_VQA=0.0031 L_LM=1.8482
+  [P2] step 525 | L_VQA=0.0044 L_LM=2.0204
+  [P2] step 550 | L_VQA=0.0404 L_LM=2.1486
+  [P2] step 575 | L_VQA=0.1308 L_LM=2.1762
+  [P2] step 600 | L_VQA=0.0273 L_LM=2.0959
+  [Eval] step=600 | PPL=8.080 | R=0.9359
+  [P2] step 625 | L_VQA=0.1300 L_LM=1.9704
+  [P2] step 650 | L_VQA=0.0389 L_LM=1.7016
+  [P2] step 675 | L_VQA=0.0286 L_LM=1.9868
+  [P2] step 700 | L_VQA=0.0046 L_LM=2.0120
+  [P2] step 725 | L_VQA=0.0039 L_LM=2.0268
+  [P2] step 750 | L_VQA=0.0110 L_LM=1.8110
+  [P2] step 775 | L_VQA=0.0052 L_LM=2.3279
+  [P2] step 800 | L_VQA=0.0019 L_LM=1.9939
+  [P2] step 825 | L_VQA=0.0064 L_LM=2.0389
+  [P2] step 850 | L_VQA=0.0273 L_LM=1.9433
+  [P2] step 875 | L_VQA=0.0803 L_LM=1.7763
+  [P2] step 900 | L_VQA=0.0033 L_LM=2.0290
+  [Eval] step=900 | PPL=7.092 | R=0.8214
+  [P2] step 925 | L_VQA=0.1562 L_LM=1.9244
+  [P2] step 950 | L_VQA=0.0036 L_LM=1.6225
+  [P2] step 975 | L_VQA=0.1132 L_LM=2.0197
+  [P2] step 1000 | L_VQA=0.0839 L_LM=2.0005
+  [P2] step 1025 | L_VQA=0.0094 L_LM=1.9000
+  [P2] step 1050 | L_VQA=0.0225 L_LM=1.8205
+  [P2] step 1075 | L_VQA=0.0091 L_LM=2.0934
+  [P2] step 1100 | L_VQA=0.0036 L_LM=2.0327
+  [P2] step 1125 | L_VQA=0.2400 L_LM=1.7837
+  [P2] step 1150 | L_VQA=0.0552 L_LM=1.8512
+  [P2] step 1175 | L_VQA=0.1561 L_LM=1.8040
+  [P2] step 1200 | L_VQA=0.0013 L_LM=2.0774
+  [Eval] step=1200 | PPL=6.702 | R=0.7763
+  [P2] step 1225 | L_VQA=0.0019 L_LM=1.8225
+  [P2] step 1250 | L_VQA=0.2101 L_LM=1.7593
+  [P2] step 1275 | L_VQA=0.1558 L_LM=1.8168
+  [P2] step 1300 | L_VQA=0.0052 L_LM=1.9030
+  [P2] step 1325 | L_VQA=0.0070 L_LM=1.8128
+  [P2] step 1350 | L_VQA=0.0091 L_LM=1.7897
+  [P2] step 1375 | L_VQA=0.0102 L_LM=1.8922
+  [P2] step 1400 | L_VQA=0.0411 L_LM=1.9728
+  [P2] step 1425 | L_VQA=0.0014 L_LM=2.1345
+  [P2] step 1450 | L_VQA=0.0208 L_LM=1.9050
+  [P2] step 1475 | L_VQA=0.0084 L_LM=1.7038
+  [P2] step 1500 | L_VQA=0.0017 L_LM=1.8356
+  [Eval] step=1500 | PPL=6.439 | R=0.7458
+  [P2] step 1525 | L_VQA=0.1441 L_LM=1.8352
+  [P2] step 1550 | L_VQA=0.0379 L_LM=1.7624
+  [P2] step 1575 | L_VQA=0.0279 L_LM=1.7410
+  [P2] step 1600 | L_VQA=0.0029 L_LM=1.9001
+  [P2] step 1625 | L_VQA=0.0124 L_LM=1.8513
+  [P2] step 1650 | L_VQA=0.1134 L_LM=1.9717
+  [P2] step 1675 | L_VQA=0.1296 L_LM=1.9596
+  [P2] step 1700 | L_VQA=0.0011 L_LM=1.7643
+  [P2] step 1725 | L_VQA=0.0533 L_LM=1.8666
+  [P2] step 1750 | L_VQA=0.0344 L_LM=1.8348
+  [P2] step 1775 | L_VQA=0.0034 L_LM=1.5851
+  [P2] step 1800 | L_VQA=0.0289 L_LM=1.8298
+  [Eval] step=1800 | PPL=6.211 | R=0.7194
+  [P2] step 1825 | L_VQA=0.0298 L_LM=1.8076
+  [P2] step 1850 | L_VQA=0.0116 L_LM=1.9593
+  [P2] step 1875 | L_VQA=0.0122 L_LM=1.8719
+  [P2] step 1900 | L_VQA=0.0119 L_LM=1.9446
+  [P2] step 1925 | L_VQA=0.0228 L_LM=1.7566
+  [P2] step 1950 | L_VQA=0.0803 L_LM=1.8943
+  [P2] step 1975 | L_VQA=0.0084 L_LM=1.9198
+  [P2] step 2000 | L_VQA=0.0010 L_LM=1.7198
+  [P2] step 2025 | L_VQA=0.0069 L_LM=1.9177
+  [P2] step 2050 | L_VQA=0.1445 L_LM=1.7893
+  [P2] step 2075 | L_VQA=0.0033 L_LM=1.8892
+  [P2] step 2100 | L_VQA=0.0008 L_LM=1.7373
+  [Eval] step=2100 | PPL=5.979 | R=0.6926
+  [P2] step 2125 | L_VQA=0.0013 L_LM=1.9682
+  [P2] step 2150 | L_VQA=0.0023 L_LM=1.7174
+  [P2] step 2175 | L_VQA=0.0006 L_LM=1.5578
+  [P2] step 2200 | L_VQA=0.0035 L_LM=1.7998
+  [P2] step 2225 | L_VQA=0.0045 L_LM=1.6576
+  [P2] step 2250 | L_VQA=0.0152 L_LM=1.8782
+  [P2] step 2275 | L_VQA=0.0621 L_LM=1.6848
+  [P2] step 2300 | L_VQA=0.0008 L_LM=1.7194
+  [P2] step 2325 | L_VQA=0.0019 L_LM=1.8554
+  [P2] step 2350 | L_VQA=0.0015 L_LM=1.6241
+  [P2] step 2375 | L_VQA=0.0013 L_LM=1.6243
+  [P2] step 2400 | L_VQA=0.0040 L_LM=1.5498
+  [Eval] step=2400 | PPL=5.728 | R=0.6635
+  [P2] step 2425 | L_VQA=0.0319 L_LM=1.5421
+  [P2] step 2450 | L_VQA=0.0024 L_LM=1.6321
+  [P2] step 2475 | L_VQA=0.0025 L_LM=2.0442
+  [P2] step 2500 | L_VQA=0.0028 L_LM=1.6944
+  [P2] step 2525 | L_VQA=0.0030 L_LM=1.8251
+  [P2] step 2550 | L_VQA=0.0038 L_LM=1.8054
+  [P2] step 2575 | L_VQA=0.0084 L_LM=1.8517
+  [P2] step 2600 | L_VQA=0.0011 L_LM=1.6366
+  [P2] step 2625 | L_VQA=0.0004 L_LM=1.7922
+  [P2] step 2650 | L_VQA=0.0004 L_LM=1.5249
+  [P2] step 2675 | L_VQA=0.0059 L_LM=1.5016
+  [P2] step 2700 | L_VQA=0.0301 L_LM=1.5917
+  [Eval] step=2700 | PPL=5.398 | R=0.6253
+  [P2] step 2725 | L_VQA=0.0016 L_LM=1.5461
+  [P2] step 2750 | L_VQA=0.0022 L_LM=1.9674
+  [P2] step 2775 | L_VQA=0.0033 L_LM=1.7513
+  [P2] step 2800 | L_VQA=0.0102 L_LM=1.5428
+  [P2] step 2825 | L_VQA=0.0070 L_LM=1.5577
+  [P2] step 2850 | L_VQA=0.0375 L_LM=1.9538
+  [P2] step 2875 | L_VQA=0.0053 L_LM=1.7193
+  [P2] step 2900 | L_VQA=0.0016 L_LM=1.5367
+  [P2] step 2925 | L_VQA=0.0211 L_LM=1.5143
+  [P2] step 2950 | L_VQA=0.0018 L_LM=1.8005
+  [P2] step 2975 | L_VQA=0.0016 L_LM=1.8215
+  [P2] step 3000 | L_VQA=0.0419 L_LM=1.5460
+  [Eval] step=3000 | PPL=5.075 | R=0.5879
+  [P2] step 3025 | L_VQA=0.0012 L_LM=1.3319
+  [P2] step 3050 | L_VQA=0.0049 L_LM=1.4695
+  [P2] step 3075 | L_VQA=0.0189 L_LM=1.5157
+  [P2] step 3100 | L_VQA=0.0369 L_LM=1.8030
+  [P2] step 3125 | L_VQA=0.0014 L_LM=1.7049
+Phase 2 checkpoint → weights/connector_ablation_r2_p2.pt
+r=2 | VQA=99.60% | R=0.5879
+
+--- Rank ablation: r=4 ---
+
+=== Phase 1: Connector Initialisation ===
+Connector params: 1660800 (0.4613% of LM)
+  [P1] step 50/312  loss=0.7726
+  [P1] step 100/312  loss=0.3697
+  [P1] step 150/312  loss=0.2714
+  [P1] step 200/312  loss=0.2864
+  [P1] step 250/312  loss=0.2757
+  [P1] step 300/312  loss=0.2750
+Epoch 1 | avg_loss=0.7100
+Connector saved → weights/connector_ablation_r4_p1.pt
+
+=== Phase 2: SFT + Replay (λ=0.2) ===
+trainable params: 3,276,800 || all params: 365,097,920 || trainable%: 0.8975
+  [P2] step 25 | L_VQA=5.9205 L_LM=1.9763
+  [P2] step 50 | L_VQA=5.6421 L_LM=2.3927
+  [P2] step 75 | L_VQA=4.5601 L_LM=2.3030
+  [P2] step 100 | L_VQA=3.4601 L_LM=1.7990
+  [P2] step 125 | L_VQA=2.6485 L_LM=2.0091
+  [P2] step 150 | L_VQA=1.8557 L_LM=2.0968
+  [P2] step 175 | L_VQA=1.8287 L_LM=2.0315
+  [P2] step 200 | L_VQA=1.3518 L_LM=2.6038
+  [P2] step 225 | L_VQA=0.4891 L_LM=2.1564
+  [P2] step 250 | L_VQA=0.2084 L_LM=2.2822
+  [P2] step 275 | L_VQA=0.1711 L_LM=2.2829
+  [P2] step 300 | L_VQA=0.1897 L_LM=2.2093
+  [Eval] step=300 | PPL=8.663 | R=1.0034
+  [P2] step 325 | L_VQA=0.2600 L_LM=2.1297
+  [P2] step 350 | L_VQA=0.0868 L_LM=2.3029
+  [P2] step 375 | L_VQA=0.0461 L_LM=2.0488
+  [P2] step 400 | L_VQA=0.0168 L_LM=2.0466
+  [P2] step 425 | L_VQA=0.0274 L_LM=2.1184
+  [P2] step 450 | L_VQA=0.0919 L_LM=2.1994
+  [P2] step 475 | L_VQA=0.0137 L_LM=2.2250
+  [P2] step 500 | L_VQA=0.0132 L_LM=1.9393
+  [P2] step 525 | L_VQA=0.0047 L_LM=2.1081
+  [P2] step 550 | L_VQA=0.0031 L_LM=2.0707
+  [P2] step 575 | L_VQA=0.0478 L_LM=1.9947
+  [P2] step 600 | L_VQA=0.0057 L_LM=2.1018
+  [Eval] step=600 | PPL=7.992 | R=0.9256
+  [P2] step 625 | L_VQA=0.0222 L_LM=2.1217
+  [P2] step 650 | L_VQA=0.0882 L_LM=1.8366
+  [P2] step 675 | L_VQA=0.0526 L_LM=2.1476
+  [P2] step 700 | L_VQA=0.0417 L_LM=2.0937
+  [P2] step 725 | L_VQA=0.0030 L_LM=1.9785
+  [P2] step 750 | L_VQA=0.0231 L_LM=2.0272
+  [P2] step 775 | L_VQA=0.1064 L_LM=1.9017
+  [P2] step 800 | L_VQA=0.0184 L_LM=1.9203
+  [P2] step 825 | L_VQA=0.0294 L_LM=2.2721
+  [P2] step 850 | L_VQA=0.0544 L_LM=1.7809
+  [P2] step 875 | L_VQA=0.0248 L_LM=1.9612
+  [P2] step 900 | L_VQA=0.0257 L_LM=2.0522
+  [Eval] step=900 | PPL=7.088 | R=0.8210
+  [P2] step 925 | L_VQA=0.0012 L_LM=2.0032
+  [P2] step 950 | L_VQA=0.0018 L_LM=1.6538
+  [P2] step 975 | L_VQA=0.0033 L_LM=2.0856
+  [P2] step 1000 | L_VQA=0.0020 L_LM=1.9802
+  [P2] step 1025 | L_VQA=0.0190 L_LM=1.9640
+  [P2] step 1050 | L_VQA=0.0316 L_LM=2.1512
+  [P2] step 1075 | L_VQA=0.0044 L_LM=1.9993
+  [P2] step 1100 | L_VQA=0.3725 L_LM=1.9564
+  [P2] step 1125 | L_VQA=0.0876 L_LM=1.9114
+  [P2] step 1150 | L_VQA=0.0128 L_LM=1.8638
+  [P2] step 1175 | L_VQA=0.0014 L_LM=1.9158
+  [P2] step 1200 | L_VQA=0.1478 L_LM=2.2796
+  [Eval] step=1200 | PPL=6.667 | R=0.7722
+  [P2] step 1225 | L_VQA=0.0407 L_LM=2.0271
+  [P2] step 1250 | L_VQA=0.0042 L_LM=1.7807
+  [P2] step 1275 | L_VQA=0.0240 L_LM=2.0112
+  [P2] step 1300 | L_VQA=0.0510 L_LM=1.8200
+  [P2] step 1325 | L_VQA=0.2353 L_LM=2.0093
+  [P2] step 1350 | L_VQA=0.0400 L_LM=2.0274
+  [P2] step 1375 | L_VQA=0.2554 L_LM=1.8138
+  [P2] step 1400 | L_VQA=0.0059 L_LM=1.8964
+  [P2] step 1425 | L_VQA=0.0040 L_LM=1.9641
+  [P2] step 1450 | L_VQA=0.1575 L_LM=1.9009
+  [P2] step 1475 | L_VQA=0.0017 L_LM=1.7499
+  [P2] step 1500 | L_VQA=0.0024 L_LM=1.7287
+  [Eval] step=1500 | PPL=6.395 | R=0.7407
+  [P2] step 1525 | L_VQA=0.0092 L_LM=1.8782
+  [P2] step 1550 | L_VQA=0.0057 L_LM=2.0895
+  [P2] step 1575 | L_VQA=0.0066 L_LM=1.9423
+  [P2] step 1600 | L_VQA=0.0194 L_LM=2.2075
+  [P2] step 1625 | L_VQA=0.0045 L_LM=1.6881
+  [P2] step 1650 | L_VQA=0.0329 L_LM=2.0226
+  [P2] step 1675 | L_VQA=0.0040 L_LM=1.6519
+  [P2] step 1700 | L_VQA=0.0261 L_LM=1.8173
+  [P2] step 1725 | L_VQA=0.0962 L_LM=1.9237
+  [P2] step 1750 | L_VQA=0.0071 L_LM=1.8178
+  [P2] step 1775 | L_VQA=0.0796 L_LM=2.0552
+  [P2] step 1800 | L_VQA=0.0119 L_LM=1.8725
+  [Eval] step=1800 | PPL=6.172 | R=0.7149
+  [P2] step 1825 | L_VQA=0.0022 L_LM=2.0169
+  [P2] step 1850 | L_VQA=0.0032 L_LM=1.8813
+  [P2] step 1875 | L_VQA=0.0021 L_LM=1.7192
+  [P2] step 1900 | L_VQA=0.0006 L_LM=1.6993
+  [P2] step 1925 | L_VQA=0.0128 L_LM=1.7297
+  [P2] step 1950 | L_VQA=0.0091 L_LM=1.9147
+  [P2] step 1975 | L_VQA=0.0064 L_LM=1.6116
+  [P2] step 2000 | L_VQA=0.0009 L_LM=1.8650
+  [P2] step 2025 | L_VQA=0.0015 L_LM=1.9887
+  [P2] step 2050 | L_VQA=0.1415 L_LM=1.9185
+  [P2] step 2075 | L_VQA=0.0051 L_LM=1.9458
+  [P2] step 2100 | L_VQA=0.0065 L_LM=1.6176
+  [Eval] step=2100 | PPL=5.923 | R=0.6860
+  [P2] step 2125 | L_VQA=0.0021 L_LM=1.8703
+  [P2] step 2150 | L_VQA=0.0044 L_LM=1.7078
+  [P2] step 2175 | L_VQA=0.0013 L_LM=1.7610
+  [P2] step 2200 | L_VQA=0.0019 L_LM=1.7137
+  [P2] step 2225 | L_VQA=0.0928 L_LM=1.8295
+  [P2] step 2250 | L_VQA=0.0912 L_LM=1.7819
+  [P2] step 2275 | L_VQA=0.0004 L_LM=1.7750
+  [P2] step 2300 | L_VQA=0.0010 L_LM=1.8194
+  [P2] step 2325 | L_VQA=0.0399 L_LM=1.7668
+  [P2] step 2350 | L_VQA=0.0146 L_LM=1.7093
+  [P2] step 2375 | L_VQA=0.0027 L_LM=1.8801
+  [P2] step 2400 | L_VQA=0.0010 L_LM=1.9029
+  [Eval] step=2400 | PPL=5.651 | R=0.6545
+  [P2] step 2425 | L_VQA=0.0038 L_LM=1.8682
+  [P2] step 2450 | L_VQA=0.0036 L_LM=1.8028
+  [P2] step 2475 | L_VQA=0.0183 L_LM=1.6054
+  [P2] step 2500 | L_VQA=0.1363 L_LM=1.6734
+  [P2] step 2525 | L_VQA=0.0009 L_LM=1.5409
+  [P2] step 2550 | L_VQA=0.0012 L_LM=1.6882
+  [P2] step 2575 | L_VQA=0.0005 L_LM=1.5734
+  [P2] step 2600 | L_VQA=0.0165 L_LM=1.4595
+  [P2] step 2625 | L_VQA=0.0030 L_LM=1.7498
+  [P2] step 2650 | L_VQA=0.0042 L_LM=1.6721
+  [P2] step 2675 | L_VQA=0.0007 L_LM=1.8633
+  [P2] step 2700 | L_VQA=0.0004 L_LM=1.8025
+  [Eval] step=2700 | PPL=5.329 | R=0.6173
+  [P2] step 2725 | L_VQA=0.0005 L_LM=1.6259
+  [P2] step 2750 | L_VQA=0.0496 L_LM=1.8763
+  [P2] step 2775 | L_VQA=0.0028 L_LM=1.5965
+  [P2] step 2800 | L_VQA=0.1607 L_LM=1.5863
+  [P2] step 2825 | L_VQA=0.0254 L_LM=1.8112
+  [P2] step 2850 | L_VQA=0.0329 L_LM=1.7098
+  [P2] step 2875 | L_VQA=0.0008 L_LM=1.5184
+  [P2] step 2900 | L_VQA=0.0012 L_LM=1.5237
+  [P2] step 2925 | L_VQA=0.0018 L_LM=1.5470
+  [P2] step 2950 | L_VQA=0.0144 L_LM=1.4604
+  [P2] step 2975 | L_VQA=0.0010 L_LM=1.8513
+  [P2] step 3000 | L_VQA=0.0988 L_LM=1.7483
+  [Eval] step=3000 | PPL=4.984 | R=0.5773
+  [P2] step 3025 | L_VQA=0.0018 L_LM=1.5265
+  [P2] step 3050 | L_VQA=0.0005 L_LM=1.5218
+  [P2] step 3075 | L_VQA=0.0031 L_LM=1.5729
+  [P2] step 3100 | L_VQA=0.0034 L_LM=1.6450
+  [P2] step 3125 | L_VQA=0.0060 L_LM=1.7009
+Phase 2 checkpoint → weights/connector_ablation_r4_p2.pt
+r=4 | VQA=99.40% | R=0.5773
+
+--- Rank ablation: r=16 ---
+
+=== Phase 1: Connector Initialisation ===
+Connector params: 1660800 (0.4613% of LM)
+  [P1] step 50/312  loss=1.0189
+  [P1] step 100/312  loss=0.4095
+  [P1] step 150/312  loss=0.3611
+  [P1] step 200/312  loss=0.2556
+  [P1] step 250/312  loss=0.2697
+  [P1] step 300/312  loss=0.3094
+Epoch 1 | avg_loss=0.7037
+Connector saved → weights/connector_ablation_r16_p1.pt
+
+=== Phase 2: SFT + Replay (λ=0.2) ===
+trainable params: 3,276,800 || all params: 365,097,920 || trainable%: 0.8975
+  [P2] step 25 | L_VQA=12.1083 L_LM=2.0856
+  [P2] step 50 | L_VQA=11.7481 L_LM=2.0099
+  [P2] step 75 | L_VQA=7.7083 L_LM=2.2180
+  [P2] step 100 | L_VQA=6.2258 L_LM=2.2097
+  [P2] step 125 | L_VQA=5.0076 L_LM=2.1590
+  [P2] step 150 | L_VQA=4.3852 L_LM=2.2739
+  [P2] step 175 | L_VQA=2.8093 L_LM=2.1761
+  [P2] step 200 | L_VQA=2.2668 L_LM=2.0683
+  [P2] step 225 | L_VQA=1.0854 L_LM=2.0387
+  [P2] step 250 | L_VQA=0.7157 L_LM=2.1444
+  [P2] step 275 | L_VQA=0.2700 L_LM=2.3610
+  [P2] step 300 | L_VQA=0.3259 L_LM=2.2243
+  [Eval] step=300 | PPL=8.707 | R=1.0085
+  [P2] step 325 | L_VQA=0.1679 L_LM=2.4640
+  [P2] step 350 | L_VQA=0.1635 L_LM=2.1748
+  [P2] step 375 | L_VQA=0.1711 L_LM=2.2390
+  [P2] step 400 | L_VQA=0.0976 L_LM=2.3086
+  [P2] step 425 | L_VQA=0.0262 L_LM=2.2646
+  [P2] step 450 | L_VQA=0.0581 L_LM=2.2327
+  [P2] step 475 | L_VQA=0.0917 L_LM=2.1226
+  [P2] step 500 | L_VQA=0.0441 L_LM=2.0624
+  [P2] step 525 | L_VQA=0.0362 L_LM=2.3123
+  [P2] step 550 | L_VQA=0.0272 L_LM=2.1504
+  [P2] step 575 | L_VQA=0.0664 L_LM=2.0784
+  [P2] step 600 | L_VQA=0.0506 L_LM=2.1694
+  [Eval] step=600 | PPL=8.267 | R=0.9575
+  [P2] step 625 | L_VQA=0.0712 L_LM=2.0919
+  [P2] step 650 | L_VQA=0.0157 L_LM=2.3761
+  [P2] step 675 | L_VQA=0.0509 L_LM=2.1543
+  [P2] step 700 | L_VQA=0.0062 L_LM=2.1138
+  [P2] step 725 | L_VQA=0.0064 L_LM=1.9839
+  [P2] step 750 | L_VQA=0.0665 L_LM=1.9971
+  [P2] step 775 | L_VQA=0.0440 L_LM=2.1666
+  [P2] step 800 | L_VQA=0.0242 L_LM=2.0947
+  [P2] step 825 | L_VQA=0.1745 L_LM=1.8644
+  [P2] step 850 | L_VQA=0.0343 L_LM=2.0849
+  [P2] step 875 | L_VQA=0.0969 L_LM=2.1912
+  [P2] step 900 | L_VQA=0.0283 L_LM=1.9263
+  [Eval] step=900 | PPL=7.328 | R=0.8488
+  [P2] step 925 | L_VQA=0.0176 L_LM=1.9561
+  [P2] step 950 | L_VQA=0.0131 L_LM=2.0730
+  [P2] step 975 | L_VQA=0.0222 L_LM=1.6572
+  [P2] step 1000 | L_VQA=0.0384 L_LM=1.9161
+  [P2] step 1025 | L_VQA=0.0047 L_LM=1.9780
+  [P2] step 1050 | L_VQA=0.1205 L_LM=1.8949
+  [P2] step 1075 | L_VQA=0.2742 L_LM=2.1347
+  [P2] step 1100 | L_VQA=0.0203 L_LM=1.9201
+  [P2] step 1125 | L_VQA=0.2825 L_LM=2.0189
+  [P2] step 1150 | L_VQA=0.1864 L_LM=1.8876
+  [P2] step 1175 | L_VQA=0.1173 L_LM=1.8223
+  [P2] step 1200 | L_VQA=0.1939 L_LM=1.9516
+  [Eval] step=1200 | PPL=6.806 | R=0.7883
+  [P2] step 1225 | L_VQA=0.0252 L_LM=2.0030
+  [P2] step 1250 | L_VQA=0.0201 L_LM=1.8872
+  [P2] step 1275 | L_VQA=0.1427 L_LM=1.6948
+  [P2] step 1300 | L_VQA=0.0262 L_LM=1.9185
+  [P2] step 1325 | L_VQA=0.0518 L_LM=2.0452
+  [P2] step 1350 | L_VQA=0.0490 L_LM=1.7853
+  [P2] step 1375 | L_VQA=0.0019 L_LM=1.8219
+  [P2] step 1400 | L_VQA=0.0904 L_LM=1.9609
+  [P2] step 1425 | L_VQA=0.0095 L_LM=1.8424
+  [P2] step 1450 | L_VQA=0.0089 L_LM=1.7376
+  [P2] step 1475 | L_VQA=0.0123 L_LM=1.8154
+  [P2] step 1500 | L_VQA=0.0080 L_LM=1.8330
+  [Eval] step=1500 | PPL=6.543 | R=0.7578
+  [P2] step 1525 | L_VQA=0.0040 L_LM=1.8364
+  [P2] step 1550 | L_VQA=0.0053 L_LM=1.6296
+  [P2] step 1575 | L_VQA=0.0140 L_LM=1.9576
+  [P2] step 1600 | L_VQA=0.0091 L_LM=1.6679
+  [P2] step 1625 | L_VQA=0.0616 L_LM=1.9407
+  [P2] step 1650 | L_VQA=0.0005 L_LM=2.2078
+  [P2] step 1675 | L_VQA=0.0123 L_LM=2.0027
+  [P2] step 1700 | L_VQA=0.0204 L_LM=1.6277
+  [P2] step 1725 | L_VQA=0.0965 L_LM=1.8251
+  [P2] step 1750 | L_VQA=0.0707 L_LM=1.8495
+  [P2] step 1775 | L_VQA=0.0122 L_LM=1.9971
+  [P2] step 1800 | L_VQA=0.0040 L_LM=1.9343
+  [Eval] step=1800 | PPL=6.328 | R=0.7330
+  [P2] step 1825 | L_VQA=0.0052 L_LM=1.8316
+  [P2] step 1850 | L_VQA=0.0064 L_LM=1.9449
+  [P2] step 1875 | L_VQA=0.0008 L_LM=1.8702
+  [P2] step 1900 | L_VQA=0.0049 L_LM=1.9256
+  [P2] step 1925 | L_VQA=0.0602 L_LM=1.8005
+  [P2] step 1950 | L_VQA=0.0312 L_LM=1.7777
+  [P2] step 1975 | L_VQA=0.0015 L_LM=1.8520
+  [P2] step 2000 | L_VQA=0.0011 L_LM=1.7643
+  [P2] step 2025 | L_VQA=0.2340 L_LM=1.6207
+  [P2] step 2050 | L_VQA=0.0645 L_LM=1.7154
+  [P2] step 2075 | L_VQA=0.0187 L_LM=1.6570
+  [P2] step 2100 | L_VQA=0.0045 L_LM=1.9678
+  [Eval] step=2100 | PPL=6.124 | R=0.7093
+  [P2] step 2125 | L_VQA=0.0006 L_LM=1.8265
+  [P2] step 2150 | L_VQA=0.0019 L_LM=1.8001
+  [P2] step 2175 | L_VQA=0.0849 L_LM=1.8112
+  [P2] step 2200 | L_VQA=0.0413 L_LM=1.7319
+  [P2] step 2225 | L_VQA=0.0400 L_LM=1.7973
+  [P2] step 2250 | L_VQA=0.0006 L_LM=2.0795
+  [P2] step 2275 | L_VQA=0.0061 L_LM=1.7349
+  [P2] step 2300 | L_VQA=0.0130 L_LM=1.8172
+  [P2] step 2325 | L_VQA=0.0053 L_LM=1.7114
+  [P2] step 2350 | L_VQA=0.0101 L_LM=1.5446
+  [P2] step 2375 | L_VQA=0.0982 L_LM=1.8017
+  [P2] step 2400 | L_VQA=0.0240 L_LM=1.8345
+  [Eval] step=2400 | PPL=5.890 | R=0.6822
+  [P2] step 2425 | L_VQA=0.0010 L_LM=1.9088
+  [P2] step 2450 | L_VQA=0.0041 L_LM=1.9933
+  [P2] step 2475 | L_VQA=0.0395 L_LM=1.7428
+  [P2] step 2500 | L_VQA=0.0013 L_LM=1.8270
+  [P2] step 2525 | L_VQA=0.0101 L_LM=1.7585
+  [P2] step 2550 | L_VQA=0.0688 L_LM=1.9061
+  [P2] step 2575 | L_VQA=0.0012 L_LM=1.7764
+  [P2] step 2600 | L_VQA=0.0011 L_LM=1.7344
+  [P2] step 2625 | L_VQA=0.0311 L_LM=2.0055
+  [P2] step 2650 | L_VQA=0.0009 L_LM=1.6507
+  [P2] step 2675 | L_VQA=0.0188 L_LM=1.5955
+  [P2] step 2700 | L_VQA=0.0514 L_LM=1.6708
+  [Eval] step=2700 | PPL=5.598 | R=0.6484
+  [P2] step 2725 | L_VQA=0.1461 L_LM=1.6605
+  [P2] step 2750 | L_VQA=0.0668 L_LM=1.6799
+  [P2] step 2775 | L_VQA=0.0014 L_LM=1.8425
+  [P2] step 2800 | L_VQA=0.0427 L_LM=1.8197
+  [P2] step 2825 | L_VQA=0.0005 L_LM=1.7379
+  [P2] step 2850 | L_VQA=0.0069 L_LM=1.9540
+  [P2] step 2875 | L_VQA=0.0260 L_LM=1.5167
+  [P2] step 2900 | L_VQA=0.0025 L_LM=1.7527
+  [P2] step 2925 | L_VQA=0.0042 L_LM=1.8285
+  [P2] step 2950 | L_VQA=0.0190 L_LM=1.5706
+  [P2] step 2975 | L_VQA=0.0021 L_LM=1.9478
+  [P2] step 3000 | L_VQA=0.0115 L_LM=1.7089
+  [Eval] step=3000 | PPL=5.322 | R=0.6164
+  [P2] step 3025 | L_VQA=0.0012 L_LM=1.6107
+  [P2] step 3050 | L_VQA=0.0008 L_LM=1.5137
+  [P2] step 3075 | L_VQA=0.0016 L_LM=1.4494
+  [P2] step 3100 | L_VQA=0.0652 L_LM=1.5038
+  [P2] step 3125 | L_VQA=0.0203 L_LM=1.7241
+Phase 2 checkpoint → weights/connector_ablation_r16_p2.pt
+r=16 | VQA=97.60% | R=0.6164
+
+--- Rank ablation: r=32 ---
+
+=== Phase 1: Connector Initialisation ===
+Connector params: 1660800 (0.4613% of LM)
+  [P1] step 50/312  loss=1.0261
+  [P1] step 100/312  loss=0.5081
+  [P1] step 150/312  loss=0.3719
+  [P1] step 200/312  loss=0.3846
+  [P1] step 250/312  loss=0.2817
+  [P1] step 300/312  loss=0.2812
+Epoch 1 | avg_loss=0.7391
+Connector saved → weights/connector_ablation_r32_p1.pt
+
+=== Phase 2: SFT + Replay (λ=0.2) ===
+trainable params: 3,276,800 || all params: 365,097,920 || trainable%: 0.8975
+  [P2] step 25 | L_VQA=8.7226 L_LM=2.3529
+  [P2] step 50 | L_VQA=8.9871 L_LM=2.0331
+  [P2] step 75 | L_VQA=6.9002 L_LM=2.1573
+  [P2] step 100 | L_VQA=6.7475 L_LM=2.1730
+  [P2] step 125 | L_VQA=5.9968 L_LM=1.9214
+  [P2] step 150 | L_VQA=5.2119 L_LM=2.2466
+  [P2] step 175 | L_VQA=4.0792 L_LM=2.1934
+  [P2] step 200 | L_VQA=3.5464 L_LM=2.2036
+  [P2] step 225 | L_VQA=1.7230 L_LM=2.1820
+  [P2] step 250 | L_VQA=0.8025 L_LM=1.9313
+  [P2] step 275 | L_VQA=0.7925 L_LM=1.9692
+  [P2] step 300 | L_VQA=0.2251 L_LM=2.1369
+  [Eval] step=300 | PPL=8.722 | R=1.0103
+  [P2] step 325 | L_VQA=0.1791 L_LM=1.8355
+  [P2] step 350 | L_VQA=0.1556 L_LM=2.0842
+  [P2] step 375 | L_VQA=0.1010 L_LM=2.1597
+  [P2] step 400 | L_VQA=0.1025 L_LM=2.0016
+  [P2] step 425 | L_VQA=0.0423 L_LM=2.3170
+  [P2] step 450 | L_VQA=0.0587 L_LM=2.0191
+  [P2] step 475 | L_VQA=0.0839 L_LM=2.1066
+  [P2] step 500 | L_VQA=0.0307 L_LM=2.1547
+  [P2] step 525 | L_VQA=0.0765 L_LM=2.0902
+  [P2] step 550 | L_VQA=0.2042 L_LM=2.1845
+  [P2] step 575 | L_VQA=0.0862 L_LM=1.9255
+  [P2] step 600 | L_VQA=0.0170 L_LM=2.4067
+  [Eval] step=600 | PPL=8.292 | R=0.9604
+  [P2] step 625 | L_VQA=0.0729 L_LM=2.3170
+  [P2] step 650 | L_VQA=0.0363 L_LM=2.0775
+  [P2] step 675 | L_VQA=0.3089 L_LM=2.0351
+  [P2] step 700 | L_VQA=0.0143 L_LM=1.9261
+  [P2] step 725 | L_VQA=0.0134 L_LM=1.9061
+  [P2] step 750 | L_VQA=0.0213 L_LM=1.9992
+  [P2] step 775 | L_VQA=0.0408 L_LM=1.9234
+  [P2] step 800 | L_VQA=0.0133 L_LM=2.4531
+  [P2] step 825 | L_VQA=0.0064 L_LM=1.9936
+  [P2] step 850 | L_VQA=0.0595 L_LM=1.6539
+  [P2] step 875 | L_VQA=0.0282 L_LM=2.1643
+  [P2] step 900 | L_VQA=0.2009 L_LM=2.0352
+  [Eval] step=900 | PPL=7.308 | R=0.8465
+  [P2] step 925 | L_VQA=0.0743 L_LM=1.9993
+  [P2] step 950 | L_VQA=0.0015 L_LM=2.1308
+  [P2] step 975 | L_VQA=0.0150 L_LM=2.0301
+  [P2] step 1000 | L_VQA=0.2366 L_LM=1.9907
+  [P2] step 1025 | L_VQA=0.0025 L_LM=2.1303
+  [P2] step 1050 | L_VQA=0.0325 L_LM=2.0985
+  [P2] step 1075 | L_VQA=0.0227 L_LM=2.0269
+  [P2] step 1100 | L_VQA=0.0072 L_LM=1.8929
+  [P2] step 1125 | L_VQA=0.1819 L_LM=1.7548
+  [P2] step 1150 | L_VQA=0.0016 L_LM=1.6531
+  [P2] step 1175 | L_VQA=0.0508 L_LM=2.0407
+  [P2] step 1200 | L_VQA=0.0023 L_LM=1.9143
+  [Eval] step=1200 | PPL=6.786 | R=0.7860
+  [P2] step 1225 | L_VQA=0.0927 L_LM=1.8688
+  [P2] step 1250 | L_VQA=0.0301 L_LM=2.1515
+  [P2] step 1275 | L_VQA=0.0168 L_LM=1.9448
+  [P2] step 1300 | L_VQA=0.0090 L_LM=2.1250
+  [P2] step 1325 | L_VQA=0.0111 L_LM=1.8899
+  [P2] step 1350 | L_VQA=0.0485 L_LM=1.9420
+  [P2] step 1375 | L_VQA=0.0044 L_LM=2.0813
+  [P2] step 1400 | L_VQA=0.1442 L_LM=1.8148
+  [P2] step 1425 | L_VQA=0.0075 L_LM=1.8515
+  [P2] step 1450 | L_VQA=0.0935 L_LM=1.9020
+  [P2] step 1475 | L_VQA=0.1488 L_LM=1.8525
+  [P2] step 1500 | L_VQA=0.0054 L_LM=2.0798
+  [Eval] step=1500 | PPL=6.516 | R=0.7547
+  [P2] step 1525 | L_VQA=0.0144 L_LM=1.9601
+  [P2] step 1550 | L_VQA=0.1268 L_LM=1.8889
+  [P2] step 1575 | L_VQA=0.0156 L_LM=1.9171
+  [P2] step 1600 | L_VQA=0.0037 L_LM=1.8972
+  [P2] step 1625 | L_VQA=0.0218 L_LM=1.8364
+  [P2] step 1650 | L_VQA=0.0024 L_LM=1.8611
+  [P2] step 1675 | L_VQA=0.0013 L_LM=1.7317
+  [P2] step 1700 | L_VQA=0.0346 L_LM=1.7502
+  [P2] step 1725 | L_VQA=0.0196 L_LM=2.0053
+  [P2] step 1750 | L_VQA=0.0216 L_LM=1.7628
+  [P2] step 1775 | L_VQA=0.1917 L_LM=1.6822
+  [P2] step 1800 | L_VQA=0.0149 L_LM=1.8805
+  [Eval] step=1800 | PPL=6.288 | R=0.7283
+  [P2] step 1825 | L_VQA=0.0524 L_LM=1.9882
+  [P2] step 1850 | L_VQA=0.0125 L_LM=1.9060
+  [P2] step 1875 | L_VQA=0.0919 L_LM=1.7771
+  [P2] step 1900 | L_VQA=0.0665 L_LM=1.9624
+  [P2] step 1925 | L_VQA=0.0092 L_LM=1.9635
+  [P2] step 1950 | L_VQA=0.0009 L_LM=1.9501
+  [P2] step 1975 | L_VQA=0.0140 L_LM=1.7610
+  [P2] step 2000 | L_VQA=0.0167 L_LM=1.5632
+  [P2] step 2025 | L_VQA=0.0145 L_LM=1.9163
+  [P2] step 2050 | L_VQA=0.0046 L_LM=1.6735
+  [P2] step 2075 | L_VQA=0.0056 L_LM=1.5743
+  [P2] step 2100 | L_VQA=0.0756 L_LM=1.8247
+  [Eval] step=2100 | PPL=6.079 | R=0.7041
+  [P2] step 2125 | L_VQA=0.0029 L_LM=1.5849
+  [P2] step 2150 | L_VQA=0.0018 L_LM=2.0158
+  [P2] step 2175 | L_VQA=0.0457 L_LM=1.8787
+  [P2] step 2200 | L_VQA=0.0396 L_LM=1.8567
+  [P2] step 2225 | L_VQA=0.0037 L_LM=1.6979
+  [P2] step 2250 | L_VQA=0.0423 L_LM=1.6957
+  [P2] step 2275 | L_VQA=0.0067 L_LM=1.8454
+  [P2] step 2300 | L_VQA=0.0394 L_LM=1.7508
+  [P2] step 2325 | L_VQA=0.0824 L_LM=1.5894
+  [P2] step 2350 | L_VQA=0.0045 L_LM=1.8160
+  [P2] step 2375 | L_VQA=0.0122 L_LM=1.6566
+  [P2] step 2400 | L_VQA=0.0045 L_LM=1.6949
+  [Eval] step=2400 | PPL=5.836 | R=0.6760
+  [P2] step 2425 | L_VQA=0.0012 L_LM=1.8132
+  [P2] step 2450 | L_VQA=0.0070 L_LM=1.5810
+  [P2] step 2475 | L_VQA=0.0051 L_LM=1.8562
+  [P2] step 2500 | L_VQA=0.0019 L_LM=1.9910
+  [P2] step 2525 | L_VQA=0.0041 L_LM=1.7040
+  [P2] step 2550 | L_VQA=0.0140 L_LM=1.9517
+  [P2] step 2575 | L_VQA=0.0029 L_LM=1.7255
+  [P2] step 2600 | L_VQA=0.0201 L_LM=1.7293
+  [P2] step 2625 | L_VQA=0.0021 L_LM=1.9546
+  [P2] step 2650 | L_VQA=0.0266 L_LM=1.7453
+  [P2] step 2675 | L_VQA=0.0015 L_LM=1.7324
+  [P2] step 2700 | L_VQA=0.0359 L_LM=1.7769
+  [Eval] step=2700 | PPL=5.558 | R=0.6437
+  [P2] step 2725 | L_VQA=0.0076 L_LM=1.9567
+  [P2] step 2750 | L_VQA=0.0102 L_LM=1.6099
+  [P2] step 2775 | L_VQA=0.0006 L_LM=1.5771
+  [P2] step 2800 | L_VQA=0.0299 L_LM=1.6730
+  [P2] step 2825 | L_VQA=0.0036 L_LM=1.5438
+  [P2] step 2850 | L_VQA=0.0362 L_LM=1.6615
+  [P2] step 2875 | L_VQA=0.0579 L_LM=1.5160
+  [P2] step 2900 | L_VQA=0.0217 L_LM=1.5716
+  [P2] step 2925 | L_VQA=0.0022 L_LM=1.7149
+  [P2] step 2950 | L_VQA=0.0217 L_LM=1.6714
+  [P2] step 2975 | L_VQA=0.0506 L_LM=1.5755
+  [P2] step 3000 | L_VQA=0.0463 L_LM=1.6864
+  [Eval] step=3000 | PPL=5.262 | R=0.6094
+  [P2] step 3025 | L_VQA=0.0093 L_LM=1.9250
+  [P2] step 3050 | L_VQA=0.0097 L_LM=1.6493
+  [P2] step 3075 | L_VQA=0.0066 L_LM=1.5724
+  [P2] step 3100 | L_VQA=0.0123 L_LM=1.7528
+  [P2] step 3125 | L_VQA=0.0472 L_LM=1.6026
+Phase 2 checkpoint → weights/connector_ablation_r32_p2.pt
+r=32 | VQA=95.00% | R=0.6094
+
+Rank ablation table:
+     r  VQA acc (%)        R
+     2        99.60   0.5879
+     4        99.40   0.5773
+    16        97.60   0.6164
+    32        95.00   0.6094
+Saved → logs_ablation_rank\hyperparams.json
+Saved → logs_ablation_rank\checks.json
+Saved → logs_ablation_rank\training_history.json
+Saved → logs_ablation_rank\generations.jsonl
+
+
+
+(base) PS G:\Rabia-Salman\DVLM_PA3> python run_part_a.py --norm_loss                   
+Device: cuda
+MLPConnector OK | params=1,660,800 (0.461% of 360M)
+Loading CLIP...
+Loading SmolLM2-360M...
+`torch_dtype` is deprecated! Use `dtype` instead!
+SmolLM2 loaded | d_LM=960 | vocab=49152
+PPL0 (baseline) = 8.634
+Phase 0 MG = 1.2416
+
+=== Phase 1: Connector Initialisation ===
+Connector params: 1660800 (0.4613% of LM)
+  [P1] step 50/312  loss=0.8388
+  [P1] step 100/312  loss=0.4760
+  [P1] step 150/312  loss=0.3496
+  [P1] step 200/312  loss=0.3239
+  [P1] step 250/312  loss=0.3530
+  [P1] step 300/312  loss=0.3072
+Epoch 1 | avg_loss=0.6611
+Connector saved → weights/connector_phaseA1.pt
+r_norm = 5.7218 (target: [0.3, 3.0])
+  → Rescaled connector by 0.5243
+  → r_norm after rescale = 3.0000
+Phase 1 MG = 1.3282
+
+Phase 1 caption samples (greedy):
+  [0] Here is a picture of a airplane. Can you identify it?
+A:
+  [1] Here is a picture of a airplane. Can you identify it?
+A:
+  [2] A airplane is visible in this photo. This is a picture of a airplane. This is a picture
+  [3] Here is a picture of a airplane.
+A:
+  [4] Here is a picture of a airplane.
+
+What is the answer to question 1?
+
+
+=== Phase 2: SFT + Replay (λ=0.2) ===
+trainable params: 3,276,800 || all params: 365,097,920 || trainable%: 0.8975
+  [P2] step 25 | L_VQA=7.2334 L_LM=2.0535
+  [P2] step 50 | L_VQA=7.5708 L_LM=2.3076
+  [P2] step 75 | L_VQA=6.0153 L_LM=2.2272
+  [P2] step 100 | L_VQA=4.3406 L_LM=2.2311
+  [P2] step 125 | L_VQA=3.3352 L_LM=2.3631
+  [P2] step 150 | L_VQA=2.0569 L_LM=2.1450
+  [P2] step 175 | L_VQA=1.0642 L_LM=2.1178
+  [P2] step 200 | L_VQA=1.1353 L_LM=2.1469
+  [P2] step 225 | L_VQA=0.6744 L_LM=2.5244
+  [P2] step 250 | L_VQA=0.6352 L_LM=2.2054
+  [P2] step 275 | L_VQA=0.3718 L_LM=2.2761
+  [P2] step 300 | L_VQA=0.2856 L_LM=2.3236
+  [Eval] step=300 | PPL=8.671 | R=1.0043
+  [P2] step 325 | L_VQA=0.0732 L_LM=2.0536
+  [P2] step 350 | L_VQA=0.0803 L_LM=2.1998
+  [P2] step 375 | L_VQA=0.0619 L_LM=2.4419
+  [P2] step 400 | L_VQA=0.0280 L_LM=2.1915
+  [P2] step 425 | L_VQA=0.1127 L_LM=2.1120
+  [P2] step 450 | L_VQA=0.1274 L_LM=2.1411
+  [P2] step 475 | L_VQA=0.0501 L_LM=2.3144
+  [P2] step 500 | L_VQA=0.1702 L_LM=1.9525
+  [P2] step 525 | L_VQA=0.0549 L_LM=2.1665
+  [P2] step 550 | L_VQA=0.1153 L_LM=2.2383
+  [P2] step 575 | L_VQA=0.0281 L_LM=1.8524
+  [P2] step 600 | L_VQA=0.2636 L_LM=2.0593
+  [Eval] step=600 | PPL=8.097 | R=0.9378
+  [P2] step 625 | L_VQA=0.0273 L_LM=2.1596
+  [P2] step 650 | L_VQA=0.0265 L_LM=2.1536
+  [P2] step 675 | L_VQA=0.0297 L_LM=1.9781
+  [P2] step 700 | L_VQA=0.0236 L_LM=1.9639
+  [P2] step 725 | L_VQA=0.0306 L_LM=1.9918
+  [P2] step 750 | L_VQA=0.1416 L_LM=1.8235
+  [P2] step 775 | L_VQA=0.1313 L_LM=2.2791
+  [P2] step 800 | L_VQA=0.0613 L_LM=2.0049
+  [P2] step 825 | L_VQA=0.0441 L_LM=2.2536
+  [P2] step 850 | L_VQA=0.0288 L_LM=1.9313
+  [P2] step 875 | L_VQA=0.0235 L_LM=1.9660
+  [P2] step 900 | L_VQA=0.1619 L_LM=1.8266
+  [Eval] step=900 | PPL=7.106 | R=0.8230
+  [P2] step 925 | L_VQA=0.0444 L_LM=2.1450
+  [P2] step 950 | L_VQA=0.0612 L_LM=1.7368
+  [P2] step 975 | L_VQA=0.0904 L_LM=2.0277
+  [P2] step 1000 | L_VQA=0.0093 L_LM=2.0959
+  [P2] step 1025 | L_VQA=0.0987 L_LM=2.2146
+  [P2] step 1050 | L_VQA=0.0597 L_LM=1.9357
+  [P2] step 1075 | L_VQA=0.0119 L_LM=2.0748
+  [P2] step 1100 | L_VQA=0.0257 L_LM=1.8064
+  [P2] step 1125 | L_VQA=0.0882 L_LM=1.8081
+  [P2] step 1150 | L_VQA=0.0040 L_LM=1.9403
+  [P2] step 1175 | L_VQA=0.0056 L_LM=1.8785
+  [P2] step 1200 | L_VQA=nan L_LM=2.0824
+  [Eval] step=1200 | PPL=6.671 | R=0.7727
+  [P2] step 1225 | L_VQA=0.3106 L_LM=2.0411
+  [P2] step 1250 | L_VQA=0.2208 L_LM=1.9732
+  [P2] step 1275 | L_VQA=0.1925 L_LM=2.0025
+  [P2] step 1300 | L_VQA=0.0108 L_LM=1.9335
+  [P2] step 1325 | L_VQA=0.0162 L_LM=1.7787
+  [P2] step 1350 | L_VQA=0.0262 L_LM=2.0920
+  [P2] step 1375 | L_VQA=0.0121 L_LM=1.8812
+  [P2] step 1400 | L_VQA=0.0038 L_LM=1.8388
+  [P2] step 1425 | L_VQA=0.0095 L_LM=1.9357
+  [P2] step 1450 | L_VQA=0.0443 L_LM=1.5771
+  [P2] step 1475 | L_VQA=0.0703 L_LM=1.8281
+  [P2] step 1500 | L_VQA=0.0036 L_LM=1.8454
+  [Eval] step=1500 | PPL=6.335 | R=0.7338
+  [P2] step 1525 | L_VQA=0.0117 L_LM=1.9017
+  [P2] step 1550 | L_VQA=0.0350 L_LM=2.0470
+  [P2] step 1575 | L_VQA=0.0060 L_LM=1.8007
+  [P2] step 1600 | L_VQA=0.0062 L_LM=1.9371
+  [P2] step 1625 | L_VQA=0.0116 L_LM=1.9521
+  [P2] step 1650 | L_VQA=0.0312 L_LM=1.8023
+  [P2] step 1675 | L_VQA=0.0192 L_LM=1.6817
+  [P2] step 1700 | L_VQA=0.1963 L_LM=1.7642
+  [P2] step 1725 | L_VQA=0.0309 L_LM=1.7135
+  [P2] step 1750 | L_VQA=0.0935 L_LM=1.7728
+  [P2] step 1775 | L_VQA=0.0244 L_LM=1.7576
+  [P2] step 1800 | L_VQA=0.0054 L_LM=1.7331
+  [Eval] step=1800 | PPL=6.078 | R=0.7039
+  [P2] step 1825 | L_VQA=0.0198 L_LM=1.7104
+  [P2] step 1850 | L_VQA=0.0363 L_LM=1.8517
+  [P2] step 1875 | L_VQA=nan L_LM=2.0546
+  [P2] step 1900 | L_VQA=0.0198 L_LM=1.7143
+  [P2] step 1925 | L_VQA=0.0200 L_LM=1.9351
+  [P2] step 1950 | L_VQA=0.0303 L_LM=1.8071
+  [P2] step 1975 | L_VQA=0.0209 L_LM=1.6957
+  [P2] step 2000 | L_VQA=0.2489 L_LM=1.8352
+  [P2] step 2025 | L_VQA=0.0465 L_LM=1.9618
+  [P2] step 2050 | L_VQA=0.0637 L_LM=1.6222
+  [P2] step 2075 | L_VQA=0.0950 L_LM=1.6625
+  [P2] step 2100 | L_VQA=0.0965 L_LM=1.8025
+  [Eval] step=2100 | PPL=6.179 | R=0.7156
+  [P2] step 2125 | L_VQA=0.0497 L_LM=1.9582
+  [P2] step 2150 | L_VQA=0.0872 L_LM=2.0613
+  [P2] step 2175 | L_VQA=0.0381 L_LM=1.8826
+  [P2] step 2200 | L_VQA=0.0610 L_LM=1.9452
+  [P2] step 2225 | L_VQA=0.1069 L_LM=1.8403
+  [P2] step 2250 | L_VQA=0.0631 L_LM=2.0482
+  [P2] step 2275 | L_VQA=0.0696 L_LM=1.6883
+  [P2] step 2300 | L_VQA=0.0425 L_LM=1.8384
+  [P2] step 2325 | L_VQA=0.0510 L_LM=1.8777
+  [P2] step 2350 | L_VQA=0.0742 L_LM=1.6543
+  [P2] step 2375 | L_VQA=0.0655 L_LM=1.7513
+  [P2] step 2400 | L_VQA=0.0494 L_LM=1.8352
+  [Eval] step=2400 | PPL=6.178 | R=0.7156
+  [P2] step 2425 | L_VQA=0.0605 L_LM=1.7671
+  [P2] step 2450 | L_VQA=0.0565 L_LM=1.7402
+  [P2] step 2475 | L_VQA=0.0992 L_LM=1.9007
+  [P2] step 2500 | L_VQA=0.1126 L_LM=1.8035
+  [P2] step 2525 | L_VQA=0.1243 L_LM=1.6816
+  [P2] step 2550 | L_VQA=0.0518 L_LM=1.7498
+  [P2] step 2575 | L_VQA=0.0418 L_LM=1.8204
+  [P2] step 2600 | L_VQA=0.0773 L_LM=1.7666
+  [P2] step 2625 | L_VQA=0.1078 L_LM=1.7609
+  [P2] step 2650 | L_VQA=0.2274 L_LM=1.9676
+  [P2] step 2675 | L_VQA=0.0408 L_LM=2.0231
+  [P2] step 2700 | L_VQA=0.0847 L_LM=1.7335
+  [Eval] step=2700 | PPL=6.178 | R=0.7156
+  [P2] step 2725 | L_VQA=0.1134 L_LM=1.7420
+  [P2] step 2750 | L_VQA=0.1100 L_LM=1.7478
+  [P2] step 2775 | L_VQA=0.0747 L_LM=1.7550
+  [P2] step 2800 | L_VQA=0.0868 L_LM=1.8252
+  [P2] step 2825 | L_VQA=0.1247 L_LM=1.8777
+  [P2] step 2850 | L_VQA=0.0918 L_LM=1.6841
+  [P2] step 2875 | L_VQA=0.0933 L_LM=1.6630
+  [P2] step 2900 | L_VQA=0.0844 L_LM=1.8179
+  [P2] step 2925 | L_VQA=0.0769 L_LM=1.8623
+  [P2] step 2950 | L_VQA=0.1439 L_LM=1.8738
+  [P2] step 2975 | L_VQA=0.0640 L_LM=1.7309
+  [P2] step 3000 | L_VQA=0.0372 L_LM=1.8685
+  [Eval] step=3000 | PPL=6.178 | R=0.7156
+  [P2] step 3025 | L_VQA=0.0472 L_LM=1.8286
+  [P2] step 3050 | L_VQA=0.0995 L_LM=2.1825
+  [P2] step 3075 | L_VQA=0.0291 L_LM=1.7443
+  [P2] step 3100 | L_VQA=0.0308 L_LM=2.0253
+  [P2] step 3125 | L_VQA=0.0373 L_LM=1.9389
+Phase 2 checkpoint → weights/connector_phaseA2.pt
+Phase 2 MG = 1.2712
+
+=== Phase 3: VQA Alignment (λ=0) ===
+Trainable params: 0.8975%
+  [P3] step 0 | L_VQA=0.0163
+  [P3] step 50 | L_VQA=0.0357
+  [P3] step 100 | L_VQA=0.0053
+  [P3] step 150 | L_VQA=0.0033
+  [P3] step 200 | L_VQA=0.1453
+  [P3] step 250 | L_VQA=0.0018
+  [P3] step 300 | L_VQA=0.0945
+  [P3] step 350 | L_VQA=0.0013
+  [P3] step 400 | L_VQA=0.0049
+  [P3] step 450 | L_VQA=0.0005
+  [P3] step 500 | L_VQA=0.0005
+  [P3] step 550 | L_VQA=0.0036
+  [P3] step 600 | L_VQA=0.0005
+  [P3] step 650 | L_VQA=0.0807
+  [P3] step 700 | L_VQA=0.0021
+  [P3] step 750 | L_VQA=0.0003
+  [P3] step 800 | L_VQA=0.0049
+  [P3] step 850 | L_VQA=0.0029
+  [P3] step 900 | L_VQA=0.1045
+  [P3] step 950 | L_VQA=0.0027
+  [P3] step 1000 | L_VQA=0.0255
+  [P3] step 1050 | L_VQA=0.0505
+  [P3] step 1100 | L_VQA=0.0019
+  [P3] step 1150 | L_VQA=0.1203
+  [P3] step 1200 | L_VQA=0.0009
+  [P3] step 1250 | L_VQA=0.0010
+  [P3] step 1300 | L_VQA=0.0219
+  [P3] step 1350 | L_VQA=0.0720
+  [P3] step 1400 | L_VQA=0.0006
+  [P3] step 1450 | L_VQA=0.0039
+  [P3] step 1500 | L_VQA=0.0051
+  [P3] step 1550 | L_VQA=0.0143
+  [P3] step 1600 | L_VQA=0.0795
+  [P3] step 1650 | L_VQA=0.0018
+  [P3] step 1700 | L_VQA=0.0194
+  [P3] step 1750 | L_VQA=0.0011
+  [P3] step 1800 | L_VQA=0.0003
+  [P3] step 1850 | L_VQA=0.0007
+  [P3] step 1900 | L_VQA=0.0547
+  [P3] step 1950 | L_VQA=0.0153
+  [P3] step 2000 | L_VQA=0.0202
+  [P3] step 2050 | L_VQA=0.0025
+  [P3] step 2100 | L_VQA=0.0022
+  [P3] step 2150 | L_VQA=0.0009
+  [P3] step 2200 | L_VQA=0.0362
+  [P3] step 2250 | L_VQA=0.0150
+  [P3] step 2300 | L_VQA=0.0001
+  [P3] step 2350 | L_VQA=0.0497
+  [P3] step 2400 | L_VQA=0.0031
+  [P3] step 2450 | L_VQA=0.0003
+  [P3] step 2500 | L_VQA=0.0016
+  [P3] step 2550 | L_VQA=0.0025
+  [P3] step 2600 | L_VQA=0.0016
+  [P3] step 2650 | L_VQA=0.0007
+  [P3] step 2700 | L_VQA=0.0321
+  [P3] step 2750 | L_VQA=0.0134
+  [P3] step 2800 | L_VQA=0.1050
+  [P3] step 2850 | L_VQA=0.0004
+  [P3] step 2900 | L_VQA=0.0038
+  [P3] step 2950 | L_VQA=0.0589
+  [P3] step 3000 | L_VQA=0.0168
+  [P3] step 3050 | L_VQA=0.0070
+  [P3] step 3100 | L_VQA=0.0005
+Epoch 1 | PPL=6.500 | R=0.7529
+Phase 3 checkpoint → weights/connector_phaseA3.pt
+Phase 3 MG = 1.2756
+
+=== Final Evaluation ===
+VQA overall accuracy: 95.60%
+Per-template: {'recognition': '82.3%', 'binary': '100.0%', 'abstraction': '99.2%', 'attribute': '97.5%', 'category': '99.0%'}
+Per-class: {'airplane': '96.5%', 'automobile': '98.7%', 'bird': '78.4%', 'cat': '95.6%', 'deer': '98.9%', 'dog': '94.3%', 'frog': '99.6%', 'horse': '96.5%', 'ship': '97.9%', 'truck': '99.6%'}
+Majority baseline: 36.00%
+Text-only baseline: 20.00%
+
+=== Qualitative Examples ===
+
+--- CORRECT (easy) ---
+  Class: airplane | Skill: recognition
+  Q: What object is shown?
+  GT: airplane  |  Pred: airplane  ✓
+  Top-5 tokens: ['air', 'plane', 'airs', 'aircraft', 'Air']
+  Class: airplane | Skill: binary
+  Q: Is there a airplane in this image?
+  GT: yes  |  Pred: yes  ✓
+  Top-5 tokens: ['yes', 'Yes', 'ye', 'y', ' Yes']
+
+--- CORRECT (hard) ---
+  Class: airplane | Skill: abstraction
+  Q: Is this a vehicle or a living thing?
+  GT: vehicle  |  Pred: vehicle  ✓
+  Top-5 tokens: ['vehicle', 'living', 'air', ' vehicle', 'car']
+  Class: airplane | Skill: attribute
+  Q: Can this fly?
+  GT: yes  |  Pred: yes  ✓
+  Top-5 tokens: ['yes', 'Yes', 'no', ' Yes', 'air']
+
+--- FAILURE ---
+  Class: airplane | Skill: attribute
+  Q: Can this fly?
+  GT: yes  |  Pred: no  ✗
+  Top-5 tokens: ['no', 'yes', 'No', 'Yes', '0']
+Training curves → plots/training_curves.png
+
+=== Modality Gap Summary ===
+
+=== MG Change Across Phases ===
+  phase0: MG=1.2416 | within_v=0.9188 | cross_match=0.0149
+  phase1: MG=1.3282 | within_v=0.9964 | cross_match=-0.0587
+  phase2: MG=1.2712 | within_v=0.9349 | cross_match=-0.0154
+  phase3: MG=1.2756 | within_v=0.8562 | cross_match=-0.0601
+Peak VRAM: 6.97 GB
+Total time: 101.24 min
+Saved → logs\hyperparams.json
+Saved → logs\checks.json
+Saved → logs\training_history.json
+Saved → logs\generations.jsonl
+
+Part A complete.
+
+
+
+
+mv logs logs_baseline
+mv weights weights_baseline
+mkdir weights
+
+python run_part_a.py --norm_loss

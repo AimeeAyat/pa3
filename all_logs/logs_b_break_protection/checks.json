@@ -1,0 +1,8 @@
+[
+  {
+    "name": "break_protection_R",
+    "value": 1.5732,
+    "passed": true,
+    "expected": "> 1.3 (catastrophic forgetting)"
+  }
+]

@@ -1,0 +1,33 @@
+[
+  {
+    "name": "lm_hidden_size",
+    "value": 960,
+    "passed": true,
+    "expected": 960
+  },
+  {
+    "name": "vocab_size",
+    "value": 49152,
+    "passed": true,
+    "expected": 49152
+  },
+  {
+    "name": "connector_param_count",
+    "value": 1660800,
+    "passed": true,
+    "pct_of_lm": 0.4613
+  },
+  {
+    "name": "rnorm_before_rescale",
+    "value": 7.080938,
+    "passed": false,
+    "expected": "[0.3, 3.0]"
+  },
+  {
+    "name": "rnorm_after_rescale",
+    "value": 3.0,
+    "passed": false,
+    "expected": "[0.3, 3.0]",
+    "scale_applied": 0.423673
+  }
+]

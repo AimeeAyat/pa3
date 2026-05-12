@@ -1,0 +1,55 @@
+{"source": "phase1_caption", "ts": 1777526411.2679048, "sample_idx": 0, "caption": "\n_blank=&#39;_blank;_\n\nThe first sentence is a"}
+{"source": "phase1_caption", "ts": 1777526412.3950787, "sample_idx": 1, "caption": "\n_blank=&#39;_blank;_\n\nThe first sentence is a"}
+{"source": "phase1_caption", "ts": 1777526413.499141, "sample_idx": 2, "caption": "\n_icon\n\n## **\n\n## **\n\n## **\n\n## **\n"}
+{"source": "phase1_caption", "ts": 1777526414.5743902, "sample_idx": 3, "caption": "\n_blank=&#39;_blank;_\n\nThe first sentence is a"}
+{"source": "phase1_caption", "ts": 1777526415.6411285, "sample_idx": 4, "caption": "\n_icon\n\nA new study on the wall, a new study on the wall, a"}
+{"source": "vqa_eval", "ts": 1777530928.9499054, "question": "What object is shown?", "answer_gt": "airplane", "answer_pred": "airplane", "correct": true, "skill": "recognition", "class": "airplane"}
+{"source": "vqa_eval", "ts": 1777530928.9499054, "question": "Is there a airplane in this image?", "answer_gt": "yes", "answer_pred": "yes", "correct": true, "skill": "binary", "class": "airplane"}
+{"source": "vqa_eval", "ts": 1777530928.9499054, "question": "Is this a vehicle or a living thing?", "answer_gt": "vehicle", "answer_pred": "vehicle", "correct": true, "skill": "abstraction", "class": "airplane"}
+{"source": "vqa_eval", "ts": 1777530928.9499054, "question": "Can this fly?", "answer_gt": "yes", "answer_pred": "yes", "correct": true, "skill": "attribute", "class": "airplane"}
+{"source": "vqa_eval", "ts": 1777530928.9499054, "question": "Is this an animal?", "answer_gt": "no", "answer_pred": "no", "correct": true, "skill": "category", "class": "airplane"}
+{"source": "vqa_eval", "ts": 1777530928.9499054, "question": "What object is shown?", "answer_gt": "airplane", "answer_pred": "airplane", "correct": true, "skill": "recognition", "class": "airplane"}
+{"source": "vqa_eval", "ts": 1777530928.9499054, "question": "Is there a airplane in this image?", "answer_gt": "yes", "answer_pred": "yes", "correct": true, "skill": "binary", "class": "airplane"}
+{"source": "vqa_eval", "ts": 1777530928.9509027, "question": "Is this a vehicle or a living thing?", "answer_gt": "vehicle", "answer_pred": "vehicle", "correct": true, "skill": "abstraction", "class": "airplane"}
+{"source": "vqa_eval", "ts": 1777530928.9509027, "question": "Can this fly?", "answer_gt": "yes", "answer_pred": "yes", "correct": true, "skill": "attribute", "class": "airplane"}
+{"source": "vqa_eval", "ts": 1777530928.9509027, "question": "Is this an animal?", "answer_gt": "no", "answer_pred": "no", "correct": true, "skill": "category", "class": "airplane"}
+{"source": "vqa_eval", "ts": 1777530928.9509027, "question": "What object is shown?", "answer_gt": "airplane", "answer_pred": "airplane", "correct": true, "skill": "recognition", "class": "airplane"}
+{"source": "vqa_eval", "ts": 1777530928.9509027, "question": "Is there a airplane in this image?", "answer_gt": "yes", "answer_pred": "yes", "correct": true, "skill": "binary", "class": "airplane"}
+{"source": "vqa_eval", "ts": 1777530928.9509027, "question": "Is this a vehicle or a living thing?", "answer_gt": "vehicle", "answer_pred": "vehicle", "correct": true, "skill": "abstraction", "class": "airplane"}
+{"source": "vqa_eval", "ts": 1777530928.9509027, "question": "Can this fly?", "answer_gt": "yes", "answer_pred": "yes", "correct": true, "skill": "attribute", "class": "airplane"}
+{"source": "vqa_eval", "ts": 1777530928.9509027, "question": "Is this an animal?", "answer_gt": "no", "answer_pred": "no", "correct": true, "skill": "category", "class": "airplane"}
+{"source": "vqa_eval", "ts": 1777530928.9509027, "question": "What object is shown?", "answer_gt": "airplane", "answer_pred": "airplane", "correct": true, "skill": "recognition", "class": "airplane"}
+{"source": "vqa_eval", "ts": 1777530928.9509027, "question": "Is there a airplane in this image?", "answer_gt": "yes", "answer_pred": "yes", "correct": true, "skill": "binary", "class": "airplane"}
+{"source": "vqa_eval", "ts": 1777530928.9509027, "question": "Is this a vehicle or a living thing?", "answer_gt": "vehicle", "answer_pred": "vehicle", "correct": true, "skill": "abstraction", "class": "airplane"}
+{"source": "vqa_eval", "ts": 1777530928.9509027, "question": "Can this fly?", "answer_gt": "yes", "answer_pred": "yes", "correct": true, "skill": "attribute", "class": "airplane"}
+{"source": "vqa_eval", "ts": 1777530928.9509027, "question": "Is this an animal?", "answer_gt": "no", "answer_pred": "no", "correct": true, "skill": "category", "class": "airplane"}
+{"source": "vqa_eval", "ts": 1777530928.9509027, "question": "What object is shown?", "answer_gt": "airplane", "answer_pred": "airplane", "correct": true, "skill": "recognition", "class": "airplane"}
+{"source": "vqa_eval", "ts": 1777530928.9509027, "question": "Is there a airplane in this image?", "answer_gt": "yes", "answer_pred": "yes", "correct": true, "skill": "binary", "class": "airplane"}
+{"source": "vqa_eval", "ts": 1777530928.9509027, "question": "Is this a vehicle or a living thing?", "answer_gt": "vehicle", "answer_pred": "vehicle", "correct": true, "skill": "abstraction", "class": "airplane"}
+{"source": "vqa_eval", "ts": 1777530928.9509027, "question": "Can this fly?", "answer_gt": "yes", "answer_pred": "yes", "correct": true, "skill": "attribute", "class": "airplane"}
+{"source": "vqa_eval", "ts": 1777530928.9509027, "question": "Is this an animal?", "answer_gt": "no", "answer_pred": "no", "correct": true, "skill": "category", "class": "airplane"}
+{"source": "vqa_eval", "ts": 1777530928.9509027, "question": "What object is shown?", "answer_gt": "airplane", "answer_pred": "airplane", "correct": true, "skill": "recognition", "class": "airplane"}
+{"source": "vqa_eval", "ts": 1777530928.9509027, "question": "Is there a airplane in this image?", "answer_gt": "yes", "answer_pred": "yes", "correct": true, "skill": "binary", "class": "airplane"}
+{"source": "vqa_eval", "ts": 1777530928.9509027, "question": "Is this a vehicle or a living thing?", "answer_gt": "vehicle", "answer_pred": "living thing", "correct": false, "skill": "abstraction", "class": "airplane"}
+{"source": "vqa_eval", "ts": 1777530928.9509027, "question": "Can this fly?", "answer_gt": "yes", "answer_pred": "yes", "correct": true, "skill": "attribute", "class": "airplane"}
+{"source": "vqa_eval", "ts": 1777530928.9509027, "question": "Is this an animal?", "answer_gt": "no", "answer_pred": "yes", "correct": false, "skill": "category", "class": "airplane"}
+{"source": "vqa_eval", "ts": 1777530928.9509027, "question": "What object is shown?", "answer_gt": "airplane", "answer_pred": "airplane", "correct": true, "skill": "recognition", "class": "airplane"}
+{"source": "vqa_eval", "ts": 1777530928.9509027, "question": "Is there a airplane in this image?", "answer_gt": "yes", "answer_pred": "yes", "correct": true, "skill": "binary", "class": "airplane"}
+{"source": "vqa_eval", "ts": 1777530928.9509027, "question": "Is this a vehicle or a living thing?", "answer_gt": "vehicle", "answer_pred": "living thing", "correct": false, "skill": "abstraction", "class": "airplane"}
+{"source": "vqa_eval", "ts": 1777530928.9509027, "question": "Can this fly?", "answer_gt": "yes", "answer_pred": "yes", "correct": true, "skill": "attribute", "class": "airplane"}
+{"source": "vqa_eval", "ts": 1777530928.9509027, "question": "Is this an animal?", "answer_gt": "no", "answer_pred": "no", "correct": true, "skill": "category", "class": "airplane"}
+{"source": "vqa_eval", "ts": 1777530928.9509027, "question": "What object is shown?", "answer_gt": "airplane", "answer_pred": "airplane", "correct": true, "skill": "recognition", "class": "airplane"}
+{"source": "vqa_eval", "ts": 1777530928.9509027, "question": "Is there a airplane in this image?", "answer_gt": "yes", "answer_pred": "yes", "correct": true, "skill": "binary", "class": "airplane"}
+{"source": "vqa_eval", "ts": 1777530928.9509027, "question": "Is this a vehicle or a living thing?", "answer_gt": "vehicle", "answer_pred": "vehicle", "correct": true, "skill": "abstraction", "class": "airplane"}
+{"source": "vqa_eval", "ts": 1777530928.9509027, "question": "Can this fly?", "answer_gt": "yes", "answer_pred": "yes", "correct": true, "skill": "attribute", "class": "airplane"}
+{"source": "vqa_eval", "ts": 1777530928.9509027, "question": "Is this an animal?", "answer_gt": "no", "answer_pred": "no", "correct": true, "skill": "category", "class": "airplane"}
+{"source": "vqa_eval", "ts": 1777530928.9509027, "question": "What object is shown?", "answer_gt": "airplane", "answer_pred": "airplane", "correct": true, "skill": "recognition", "class": "airplane"}
+{"source": "vqa_eval", "ts": 1777530928.9509027, "question": "Is there a airplane in this image?", "answer_gt": "yes", "answer_pred": "yes", "correct": true, "skill": "binary", "class": "airplane"}
+{"source": "vqa_eval", "ts": 1777530928.9509027, "question": "Is this a vehicle or a living thing?", "answer_gt": "vehicle", "answer_pred": "vehicle", "correct": true, "skill": "abstraction", "class": "airplane"}
+{"source": "vqa_eval", "ts": 1777530928.9509027, "question": "Can this fly?", "answer_gt": "yes", "answer_pred": "yes", "correct": true, "skill": "attribute", "class": "airplane"}
+{"source": "vqa_eval", "ts": 1777530928.9509027, "question": "Is this an animal?", "answer_gt": "no", "answer_pred": "no", "correct": true, "skill": "category", "class": "airplane"}
+{"source": "vqa_eval", "ts": 1777530928.9509027, "question": "What object is shown?", "answer_gt": "airplane", "answer_pred": "airplane", "correct": true, "skill": "recognition", "class": "airplane"}
+{"source": "vqa_eval", "ts": 1777530928.9509027, "question": "Is there a airplane in this image?", "answer_gt": "yes", "answer_pred": "yes", "correct": true, "skill": "binary", "class": "airplane"}
+{"source": "vqa_eval", "ts": 1777530928.9509027, "question": "Is this a vehicle or a living thing?", "answer_gt": "vehicle", "answer_pred": "living thing", "correct": false, "skill": "abstraction", "class": "airplane"}
+{"source": "vqa_eval", "ts": 1777530928.9509027, "question": "Can this fly?", "answer_gt": "yes", "answer_pred": "yes", "correct": true, "skill": "attribute", "class": "airplane"}
+{"source": "vqa_eval", "ts": 1777530928.9509027, "question": "Is this an animal?", "answer_gt": "no", "answer_pred": "no", "correct": true, "skill": "category", "class": "airplane"}

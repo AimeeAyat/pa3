@@ -1,0 +1,11 @@
+{
+  "stage": "both",
+  "n_epochs": 15,
+  "lr": 0.0001,
+  "cfg_scale": 2.0,
+  "temperature": 0.4,
+  "n_candidates": 8,
+  "use_cfg": true,
+  "run_start": "2026-04-23T18:20:37.659044+00:00",
+  "run_end": "2026-04-23T18:58:29.399314+00:00"
+}

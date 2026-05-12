@@ -1,0 +1,42 @@
+{
+  "device": "cuda",
+  "stage": "ablation_lm",
+  "n_per_class": 1000,
+  "vqvae_path": "weights/vqvae_best.pt",
+  "vqvae": {
+    "K": 256,
+    "d": 64,
+    "beta": 0.25,
+    "use_ema": true,
+    "gamma": 0.99,
+    "threshold": 2,
+    "n_epochs": 80,
+    "batch_size": 64,
+    "lr": 0.0003
+  },
+  "lm_model": "HuggingFaceTB/SmolLM2-360M-Instruct",
+  "lora": {
+    "r": 16,
+    "lora_alpha": 32,
+    "target_modules": [
+      "q_proj",
+      "k_proj",
+      "v_proj",
+      "o_proj"
+    ],
+    "lora_dropout": 0.05,
+    "bias": "none"
+  },
+  "lm_train": {
+    "n_epochs": 3,
+    "batch_size": 16,
+    "grad_accum": 4,
+    "lam": 0.2,
+    "gamma_img": 0.5,
+    "eval_every": 300
+  },
+  "n_train": 4800,
+  "n_val": 1200,
+  "run_start": "2026-04-23T11:26:02.857259+00:00",
+  "run_end": "2026-04-23T13:06:41.691516+00:00"
+}

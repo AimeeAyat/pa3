@@ -1,0 +1,55 @@
+[
+  {
+    "name": "vqvae_recon_mse",
+    "value": 0.012126,
+    "passed": false,
+    "expected": "<= 0.01"
+  },
+  {
+    "name": "vqvae_perplexity",
+    "value": 254.38,
+    "passed": true,
+    "expected": ">= 200"
+  },
+  {
+    "name": "vqvae_dead_codes",
+    "value": 0,
+    "passed": true,
+    "expected": "0"
+  },
+  {
+    "name": "quantisation_gap",
+    "value": 2.6409,
+    "passed": true,
+    "note": "expected \u2248 1.8"
+  },
+  {
+    "name": "expected_step0_loss",
+    "value": 10.8079,
+    "passed": true,
+    "note": "log(49410) \u2248 10.8 nats"
+  },
+  {
+    "name": "lm_hidden_size",
+    "value": 960,
+    "passed": true,
+    "expected": 960
+  },
+  {
+    "name": "lm_vocab_size_original",
+    "value": 49410,
+    "passed": false,
+    "expected": 49152
+  },
+  {
+    "name": "forgetting_ratio_R",
+    "value": 0.693,
+    "passed": true,
+    "expected": "< 1.3"
+  },
+  {
+    "name": "checkpoint_loaded",
+    "value": "weights/lm_partb_baseline.pt",
+    "passed": true
+  }
+]

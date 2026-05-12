@@ -1,0 +1,43 @@
+{
+  "device": "cuda",
+  "M": 32,
+  "lambda_ent": 0.01,
+  "lambda_orth": 1.0,
+  "ablation": "none",
+  "lm_model": "HuggingFaceTB/SmolLM2-360M-Instruct",
+  "clip_model": "openai/clip-vit-base-patch32",
+  "lora": {
+    "r": 16,
+    "lora_alpha": 32,
+    "target_modules": [
+      "q_proj",
+      "k_proj",
+      "v_proj",
+      "o_proj"
+    ],
+    "lora_dropout": 0.05,
+    "bias": "none"
+  },
+  "phase1": {
+    "n_epochs": 1,
+    "batch_size": 32,
+    "lr": 0.0003
+  },
+  "phase2": {
+    "n_epochs": 1,
+    "batch_size": 16,
+    "lr": 0.0005,
+    "lam": 0.2,
+    "grad_accum": 4
+  },
+  "phase3": {
+    "n_epochs": 1,
+    "batch_size": 16,
+    "lr": 0.0002
+  },
+  "ppl0": 8.6336,
+  "peak_vram_gb": 5.961,
+  "total_time_min": 93.37,
+  "run_start": "2026-04-29T19:33:42.724934+00:00",
+  "run_end": "2026-04-29T21:07:05.008943+00:00"
+}

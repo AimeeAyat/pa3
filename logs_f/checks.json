@@ -1,0 +1,50 @@
+[
+  {
+    "name": "lm_hidden_size",
+    "value": 960,
+    "passed": true,
+    "expected": 960
+  },
+  {
+    "name": "vocab_size",
+    "value": 49152,
+    "passed": true,
+    "expected": 49152
+  },
+  {
+    "name": "gated_xattn_inserted",
+    "value": "GatedXAttnWrapper",
+    "passed": true,
+    "expected": "GatedXAttnWrapper"
+  },
+  {
+    "name": "gate_init_zero",
+    "value": 0.0,
+    "passed": true,
+    "expected": 0.0
+  },
+  {
+    "name": "xattn_param_count",
+    "value": 3323521,
+    "passed": true,
+    "pct_of_lm": 0.9232
+  },
+  {
+    "name": "gate_after_phase1",
+    "value": -0.014144,
+    "passed": true,
+    "expected": "tanh(\u03b1) > 0.01"
+  },
+  {
+    "name": "vqa_beats_majority",
+    "value": 0.8815,
+    "passed": true,
+    "expected": "> 0.3600"
+  },
+  {
+    "name": "forgetting_ratio_R",
+    "value": 0.9683,
+    "passed": true,
+    "expected": "< 1.3"
+  }
+]
